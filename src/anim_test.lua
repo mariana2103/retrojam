@@ -9,6 +9,7 @@ anims = {
     speed = 1
   }
 }
+
 timer = 0
 min_frame = 5
 max_frame = 10

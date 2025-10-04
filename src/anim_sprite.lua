@@ -41,7 +41,7 @@ function SpriteAnim:update()
 end
 
 function SpriteAnim:draw(x, y)
-  spr(self.frames[self.current], x, y, width, height)
+  spr(self.frames[self.current], x, y, self.width, self.height)
 end
 
 function SpriteAnim:play()
