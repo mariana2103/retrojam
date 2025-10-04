@@ -88,14 +88,14 @@ function Player:collideX()
 end
 
 function Player:collideY()
-    if fget(mget((self.posX+4)/8, self.posY/8), 0)  or fget(mget((self.posX+4)/8, (self.posY+self.sprite.height*7)/8), 0) then
+    if fget(mget((self.posX+4)/8, self.posY/8), 0)  or fget(mget((self.posX+4)/8, (self.posY+self.sprite.height*7 + 2)/8), 0) then
         return true
     end
     return false
 end
 
 function Player:canJump()
-    if fget(mget((self.posX+(self.sprite.height/2)*8)/8, (self.posY+self.sprite.height*8)/8), 0) then
+    if fget(mget((self.posX+(self.sprite.height/2)*8)/8, (self.posY+self.sprite.height*8+2)/8), 0) then
         return true
     end
     return false
