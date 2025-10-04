@@ -1,30 +1,35 @@
 Player = {}
 Player.__index = Player
 
-function Player:new(spriteAnim)
+function Player:new(config)
     local obj = {
-        ghost = false,
-        sprite = spriteAnim,
-        posX = 64,
-        posY = 30,
-        maxSpeedX = 3,
-        maxSpeedY = 5,
-        jumpSpeed = 5,
+        animSprites = config.animSprites or {},
+        currAnimSprite = config.animSprites.idle;
+        posX = config.posX or 64,
+        posY = config.posY or 30,
+        maxSpeedX = config.maxSpeedX or 3,
+        maxSpeedY = config.maxSpeedY or 5,
+        jumpSpeed = config.jumpSpeed or 5,
         speedX = 0,
         speedY = 0,
-        accel = 0.5,
-        gravity = 1,
+        accel = config.accel or 0.5,
+        gravity = config.gravity or 1,
     }
     setmetatable(obj, Player)
     return obj
 end
 
 function Player:update()
-    self.sprite:update()
+    self:movement()
+    if self.currAnimSprite then
+        self.currAnimSprite:update()
+    end
 end
 
 function Player:draw()
-    self.sprite:draw(self.posX, self.posY)
+    if self.currAnimSprite then
+        self.currAnimSprite:draw(self.posX, self.posY)
+    end
 end
 
 function Player:movement()
@@ -58,6 +63,7 @@ function Player:movement()
     if self:collideX() then
         self.posX = x
     end
+    
     --------------
 
     -- VERTICAL MOVEMENT
@@ -89,7 +95,6 @@ function Player:collideX()
     return false
 end
 
-
 function Player:collideY()
     if fget(mget((self.posX+4)/8, self.posY/8), 0)  or fget(mget((self.posX+4)/8, (self.posY+self.sprite.height*7 + 2)/8), 0) then
         return true
@@ -102,4 +107,20 @@ function Player:canJump()
         return true
     end
     return false
+end
+
+function Player:isOnFloor()
+    return self:canJump()
+end
+
+function Player:animationState()
+    if not self:inOnFloor() then
+        self.currAnimSprite = self.animSprites.jump
+    elseif self.speedX == 0 and self.speedY == 0 then
+        self.currAnimSprite = self.animSprites.idle
+    elseif self.speedX ~= 0 then
+        self.currAnimSprite = self.animSprites.run
+    elseif self.revive then 
+         self.currAnimSprite = self.animSprites.revive
+    end
 end
