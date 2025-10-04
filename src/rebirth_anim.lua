@@ -6,9 +6,6 @@ sprite = min_frame
 function _update()
     if sprite < max_frame then
         sprite = sprite + .05
-
-    else
-        sprite = min_frame
     end
 end
 
