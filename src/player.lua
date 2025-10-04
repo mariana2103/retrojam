@@ -79,13 +79,16 @@ function Player:movement()
 
 end
 
-
 function Player:collideX()
-    if fget(mget((self.posX+4)/8, self.posY/8), 0) or  fget(mget((self.posX+self.sprite.width*7)/8, self.posY/8), 0)then
+    if fget(mget((self.posX + 2)/8, self.posY/8), 0) or
+       fget(mget((self.posX + 14)/8, self.posY/8), 0) or
+       fget(mget((self.posX + 2)/8, (self.posY + 15)/8 ), 0) or
+       fget(mget((self.posX + 14)/8, (self.posY + 15)/8), 0) then
         return true
     end
     return false
 end
+
 
 function Player:collideY()
     if fget(mget((self.posX+4)/8, self.posY/8), 0)  or fget(mget((self.posX+4)/8, (self.posY+self.sprite.height*7 + 2)/8), 0) then
