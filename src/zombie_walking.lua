@@ -15,6 +15,5 @@ function _update()
 end
 
 function _draw()
-  cls()
-  spr(frames[flr(frame)], 60, 60,2,2)
+  spr(frames[flr(frame)], 20, 20,2,2)
 end

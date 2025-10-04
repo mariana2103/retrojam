@@ -1,3 +1,14 @@
+anims = {
+  rebirth = {
+    frames = {70, 72, 74 ,76 , 64},
+    speed = 0.5
+  },
+
+  zombie_walk = {
+    frames = {9,11},
+    speed = 1
+  }
+}
 timer = 0
 min_frame = 5
 max_frame = 10
@@ -13,4 +24,8 @@ end
 function _draw()
   cls()
   spr(frame, 60, 60)  -- shows sprite 1,2,3,4 as animation
+end
+
+function zombie_walking()
+
 end
