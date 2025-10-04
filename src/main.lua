@@ -9,13 +9,12 @@ function _init()
 
     })
     spriteAnim:play()
-    player = Player:new(spriteAnim)
+    player = Player:new({animSprites={idle=spriteAnim}})
 end
 
 -- update runs every frame
 function _update()
     player:update()
-    player:movement()
 end
 
 -- draw runs every frame
@@ -24,4 +23,9 @@ function _draw()
     camera(0,0)
     map(0, 0, 0, 0, 128, 128)
     player:draw()
+    print("Player can jump: " .. tostring(player:canJump()))
+    print("XSpeed: " .. tostring(player.speedX))
+    print("ColY: " .. tostring(player:collideY()))
+    print("SpeedY: " .. tostring(player.speedY))
+    print("Buttonup: " .. tostring(btnp(2)))
 end

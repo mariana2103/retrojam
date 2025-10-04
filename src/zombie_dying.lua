@@ -1,4 +1,4 @@
-frames = {64,64, 96, 96, 98, 98, 100, 102, 104}
+frames = {64, 64, 96, 96, 98, 98, 100, 102, 104}
 min_frame = 1
 max_frame = 9.9
 sprite = min_frame
