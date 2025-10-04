@@ -35,11 +35,14 @@ function Player:movement()
     -- Left / A
     if btn(0) and self.speedX > -self.maxSpeedX then
         self.speedX = self.speedX - self.accel
+        self.sprite.flipX = true
     end
 
     -- Right / D
     if btn(1) and self.speedX < self.maxSpeedX then
         self.speedX = self.speedX + self.accel
+        self.sprite.flipX = false
+
     end
 
     if not btn(0) and self.speedX < 0 then

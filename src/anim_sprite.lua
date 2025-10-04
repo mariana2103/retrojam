@@ -12,7 +12,8 @@ function SpriteAnim:new(config)
     timer = 0,
     current = config.frames[1] or 1,
     playing = false,
-    paused = false
+    paused = false,
+    flipX = false
   }
   setmetatable(obj, self)
   return obj
@@ -38,7 +39,7 @@ function SpriteAnim:update()
 end
 
 function SpriteAnim:draw(x, y)
-  spr(self.frames[self.current], x, y, self.width, self.height)
+  spr(self.frames[self.current], x, y, self.width, self.height, self.flipX)
 end
 
 function SpriteAnim:play()
