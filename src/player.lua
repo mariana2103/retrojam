@@ -1,12 +1,12 @@
 Player = {}
 Player.__index = Player
 
-function Player:new()
+function Player:new(spriteAnim)
     local obj = {
         ghost = false,
-        sprite = 0,
+        sprite = spriteAnim,
         posX = 64,
-        posY = 64,
+        posY = 30,
         maxSpeedX = 3,
         maxSpeedY = 5,
         jumpSpeed = 5,
@@ -20,11 +20,11 @@ function Player:new()
 end
 
 function Player:update()
-    
+    self.sprite:update()
 end
 
 function Player:draw()
-    spr(self.sprite, self.posX, self.posY)
+    self.sprite:draw(self.posX, self.posY)
 end
 
 function Player:movement()
@@ -78,21 +78,21 @@ end
 
 
 function Player:collideX()
-    if fget(mget(self.posX/8, self.posY/8), 0) or  fget(mget((self.posX+7)/8, self.posY/8), 0)then
+    if fget(mget((self.posX+4)/8, self.posY/8), 0) or  fget(mget((self.posX+self.sprite.width*7)/8, self.posY/8), 0)then
         return true
     end
     return false
 end
 
 function Player:collideY()
-    if fget(mget(self.posX/8, self.posY/8), 0)  or fget(mget(self.posX/8, (self.posY+7)/8), 0) then
+    if fget(mget((self.posX+4)/8, self.posY/8), 0)  or fget(mget((self.posX+4)/8, (self.posY+self.sprite.height*7)/8), 0) then
         return true
     end
     return false
 end
 
 function Player:canJump()
-    if fget(mget(self.posX/8, (self.posY+8)/8), 0) then
+    if fget(mget((self.posX+self.sprite.height/2)/8, (self.posY+self.sprite.height*8)/8), 0) then
         return true
     end
     return false

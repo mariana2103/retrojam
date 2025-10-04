@@ -1,6 +1,3 @@
-AnimSprite = {}
-AnimSprite.__index = AnimSprite
-
 -- sprite animation "class"
 SpriteAnim = {}
 SpriteAnim.__index = SpriteAnim
@@ -13,7 +10,7 @@ function SpriteAnim:new(config)
     width = config.width or 1,
     height = config.height or 1,
     timer = 0,
-    current = config.frames or {1},
+    current = config.frames[1] or 1,
     playing = false,
     paused = false
   }
