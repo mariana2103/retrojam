@@ -6,7 +6,7 @@ function Player:new(spriteAnim)
         ghost = false,
         sprite = spriteAnim,
         posX = 64,
-        posY = 30,
+        posY = 40,
         maxSpeedX = 3,
         maxSpeedY = 5,
         jumpSpeed = 5,
@@ -79,27 +79,44 @@ function Player:movement()
 
 end
 
+
 function Player:collideX()
-    if fget(mget((self.posX + 2)/8, self.posY/8), 0) or
-       fget(mget((self.posX + 14)/8, self.posY/8), 0) or
-       fget(mget((self.posX + 2)/8, (self.posY + 15)/8 ), 0) or
-       fget(mget((self.posX + 14)/8, (self.posY + 15)/8), 0) then
-        return true
-    end
+    local left = self.posX + 2
+    local right = self.posX + self.sprite.width * 7
+    local top = self.posY
+    local bottom = self.posY + self.sprite.height * 8- 1
+
+    -- Verifica os 4 cantos horizontalmente
+    if fget(mget(left/8, top/8), 0) then return true end
+    if fget(mget(right/8, top/8), 0) then return true end
+    if fget(mget(left/8, bottom/8), 0) then return true end
+    if fget(mget(right/8, bottom/8), 0) then return true end
+
     return false
 end
 
-
 function Player:collideY()
-    if fget(mget((self.posX+4)/8, self.posY/8), 0)  or fget(mget((self.posX+4)/8, (self.posY+self.sprite.height*7 + 2)/8), 0) then
-        return true
-    end
+    local left = self.posX + 2
+    local right = self.posX + self.sprite.width * 7
+    local top = self.posY
+    local bottom = self.posY + self.sprite.height * 8 - 1
+
+    -- Verifica os 4 cantos verticalmente
+    if fget(mget(left/8, top/8), 0) then return true end
+    if fget(mget(right/8, top/8), 0) then return true end
+    if fget(mget(left/8, bottom/8), 0) then return true end
+    if fget(mget(right/8, bottom/8), 0) then return true end
+
     return false
 end
 
 function Player:canJump()
-    if fget(mget((self.posX+(self.sprite.height/2)*8)/8, (self.posY+self.sprite.height*8+2)/8), 0) then
-        return true
-    end
+    local left = self.posX + 2
+    local right = self.posX + self.sprite.width * 7
+    local bottom = self.posY + self.sprite.height * 8
+
+    if fget(mget(left/8, bottom/8), 0) then return true end
+    if fget(mget(right/8, bottom/8), 0) then return true end
+
     return false
 end
