@@ -92,7 +92,7 @@ function Player:collideY()
 end
 
 function Player:canJump()
-    if fget(mget((self.posX+self.sprite.height/2)/8, (self.posY+self.sprite.height*8)/8), 0) then
+    if fget(mget((self.posX+(self.sprite.height/2)*8)/8, (self.posY+self.sprite.height*8)/8), 0) then
         return true
     end
     return false
