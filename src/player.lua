@@ -15,6 +15,7 @@ function Player:new(config)
         accel = config.accel or 0.5,
         gravity = config.gravity or 1,
         revive = false, -- bool revive will tell when the ghost should revive into zombie
+        interact = false,
     }
     setmetatable(obj, Player)
     return obj
@@ -105,10 +106,8 @@ function Player:movement()
         self.posY = y
         -- print("hello")
     end
-    
     ----------
 end
-
 
 function Player:collideLeft()
     local left = self.posX + 2
@@ -120,7 +119,6 @@ function Player:collideLeft()
 
     return false
 end
-
 
 function Player:collideRight()
     local right = self.posX + self.currAnimSprite.width * 7
@@ -205,4 +203,12 @@ end
 
 function Player:activateRevive()
     self.revive = true
+end
+
+function Player:setInteract()
+    self.interact = true
+end
+
+function Player:unsetInteract()
+    self.interact = false
 end

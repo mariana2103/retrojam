@@ -23,9 +23,17 @@ function _draw()
     camera(0,0)
     map(0, 0, 0, 0, 128, 128)
     player:draw()
-    print("Player can jump: " .. tostring(player:canJump()))
-    print("XSpeed: " .. tostring(player.speedX))
-    print("ColY: " .. tostring(player:collideY()))
-    print("SpeedY: " .. tostring(player.speedY))
-    print("Buttonup: " .. tostring(btnp(2)))
+
+    -- print("Player can jump: " .. tostring(player:canJump()))
+    -- print("XSpeed: " .. tostring(player.speedX))
+    -- print("ColY: " .. tostring(player:collideY()))
+    -- print("SpeedY: " .. tostring(player.speedY))
+    -- print("Buttonup: " .. tostring(btnp(2)))
+
+    -- this code has to be in the end
+    if player.interact then
+        text = "press x to interact"
+        rectfill(-1, -1, #text * 4, 6, 1) -- 1 is bg_color = 
+        print("press x to interact", 1, 1, 7)
+    end
 end
