@@ -220,17 +220,25 @@ function Ghost:collideRight(tileBit)
     return false
 end
 
+
+
 function Ghost:collideX(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
+    local midX   = (left + right) / 2
 
     -- Verifica os 4 cantos horizontalmente
     if fget(mget(left/8, top/8), tileBit) then return true end
     if fget(mget(right/8, top/8), tileBit) then return true end
     if fget(mget(left/8, bottom/8), tileBit) then return true end
+    
     if fget(mget(right/8, bottom/8), tileBit) then return true end
+
+    -- Verifica no meio da largura
+    if fget(mget(midX/8, top/8), tileBit) then return true end
+    if fget(mget(midX/8, bottom/8), tileBit) then return true end
 
     return false
 end
@@ -260,12 +268,17 @@ function Ghost:collideY(tileBit)
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1 -- local bottom = self.posY + 2 * 8
-
+    local midX   = (left + right) / 2
+    
     -- Verifica os 4 cantos verticalmente
     if fget(mget(left/8, top/8), tileBit) then return true end
     if fget(mget(right/8, top/8), tileBit) then return true end
     if fget(mget(left/8, bottom/8), tileBit) then return true end
     if fget(mget(right/8, bottom/8), tileBit) then return true end
+
+    -- Verifica no meio da largura
+    if fget(mget(midX/8, top/8), tileBit) then return true end
+    if fget(mget(midX/8, bottom/8), tileBit) then return true end
 
     return false
 end

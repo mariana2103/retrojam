@@ -235,20 +235,27 @@ function Zombie:collideRight(tileBit)
     return false
 end
 
-function Zombie:collideX(tileBit)
-    local left = self.posX + 2
-    local right = self.posX + 2 * 7
-    local top = self.posY
-    local bottom = self.posY + 2 * 8 - 1
 
-    -- Verifica os 4 cantos horizontalmente
+function Zombie:collideX(tileBit)
+    local left   = self.posX + 2
+    local right  = self.posX + 2 * 7
+    local top    = self.posY + 3
+    local bottom = self.posY + 2 * 8 - 1
+    local midY   = (top + bottom) / 2
+
+    -- Verifica cantos e meio verticalmente
     if fget(mget(left/8, top/8), tileBit) then return true end
     if fget(mget(right/8, top/8), tileBit) then return true end
     if fget(mget(left/8, bottom/8), tileBit) then return true end
     if fget(mget(right/8, bottom/8), tileBit) then return true end
 
+    -- Verifica no meio da altura
+    if fget(mget(left/8, midY/8), tileBit) then return true end
+    if fget(mget(right/8, midY/8), tileBit) then return true end
+
     return false
 end
+
 
 function Zombie:collideUp(tileBit)
     local left = self.posX + 2
@@ -271,19 +278,25 @@ function Zombie:collideDown(tileBit)
 end
 
 function Zombie:collideY(tileBit)
-    local left = self.posX + 2
-    local right = self.posX + 2 * 7
-    local top = self.posY
-    local bottom = self.posY + 2 * 8 - 1 -- local bottom = self.posY + 2 * 8
+    local left   = self.posX + 2
+    local right  = self.posX + 2 * 7
+    local top    = self.posY + 6
+    local bottom = self.posY + 2 * 8 - 1
+    local midX   = (left + right) / 2
 
-    -- Verifica os 4 cantos verticalmente
+    -- Verifica cantos
     if fget(mget(left/8, top/8), tileBit) then return true end
     if fget(mget(right/8, top/8), tileBit) then return true end
     if fget(mget(left/8, bottom/8), tileBit) then return true end
     if fget(mget(right/8, bottom/8), tileBit) then return true end
 
+    -- Verifica no meio da largura
+    if fget(mget(midX/8, top/8), tileBit) then return true end
+    if fget(mget(midX/8, bottom/8), tileBit) then return true end
+
     return false
 end
+
 
 function Zombie:collideSpike()
     local left = self.posX - 3
