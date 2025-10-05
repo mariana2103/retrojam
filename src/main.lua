@@ -8,9 +8,19 @@ function _init()
     --     height = 2,
     -- })
     -- spriteAnim:play()
-    player = Ghost:new({})
-    zombie = Zombie:new({})
+    player = Zombie:new({
+        posX = 30,
+        posY = 48.4
+    })
 
+    --zombie = Zombie:new({})
+
+    button = Button:new({
+        posX = 25,
+        posY = 48
+    })
+
+    starfield_demo(10, 80, 60, 13,1 ,7)
 end
 
 function print_table(tbl, indent)
@@ -29,12 +39,14 @@ end
 -- update runs every frame
 function _update()
     player:update()
-    zombie:update()
-    player:IsNearHuman({{x=zombie.posX, y=zombie.posY}}, {zombie})
+    --zombie:update()
+    --player:IsNearHuman({{x=zombie.posX, y=zombie.posY}}, {zombie})
+    player:IsNearButton({{x=button.posX, y= button.posY}}, {button})
 
     if btn(4) then 
         run()
     end
+    update_psystems()
 end
 
 -- draw runs every frame
@@ -49,8 +61,13 @@ function _draw()
     -- print(tostr(getmetatable(idle)))
     -- print(player.animSprites.currAnimSprite) -- nil
     
+    button:draw()
     player:draw()
-    zombie:draw()
+
+    for ps in all(particle_systems) do
+        draw_ps(ps)
+    end
+    --zombie:draw()
     -- print(tostring(player.activating))
     -- print(tostring(player:collideY()))
     -- player.animSprites.currAnimSprite.play()
@@ -65,17 +82,18 @@ function _draw()
     if player.interact then
         text = "press x to interact"
         rectfill(0, 0, #text * 4, 6, 1) -- 1 is bg_color = 
-        print(text, 1, 1, 7)
+        --print(text, 1, 1, 7)
+        --print(player.interactable)
     end
 
-    -- print(player.interact)
+    --print(player.interact)
 
     restartText = "press z to restart"
     rectfill(-1, 121, #restartText * 4, 128, 1)
     print(restartText, 1, 122, 7)
 
     print(player.interactable)
-    print(zombie.playing)
+    --print(zombie.playing)
 
 end
 

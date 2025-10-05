@@ -28,16 +28,20 @@ function Zombie:new(config)
         deactivating = false, -- bool deactivating will tell when the Zombie should deactivating into zombie
         activating = true,
         interact = false,
-        playing = false,
+        playing = true,
         paused = false,
         flipX = false,
+        interactable = nil
     }
     setmetatable(obj, Zombie)
     return obj
 end
 
 function Zombie:update()
-
+     
+    if btnp(5) and self.interact and self.interactable ~= nil then
+            self.interactable:onPressed()
+        end
     -- always update the sprite
     -- self:spriteUpdate()
 
@@ -50,7 +54,28 @@ function Zombie:update()
     self:movement()
     self:animationState()
     self:spriteUpdate()
-   
+end
+
+function Zombie:IsNearButton(buttonPos, buttons)
+    for i, buttonPos in ipairs(buttonPos) do
+        if self.flipX == false and self:collideRightPos(buttonPos) then
+            self:setInteract(buttons[i])
+            return self.interact
+        elseif self.flipX == true and self:collideLeftPos(buttonPos) then
+            self:setInteract(buttons[i])
+            return self.interact
+        end
+    end
+    self:unsetInteract()
+    return self.interact
+end
+
+function Zombie:collideRightPos(buttonPos) 
+    return abs((self.posX + 16) - buttonPos.x) < 16
+end
+
+function Zombie:collideLeftPos(buttonPos) 
+    return abs(self.posX - (buttonPos.x + 16)) < 16
 end
 
 function Zombie:spriteUpdate()
@@ -135,10 +160,12 @@ function Zombie:movement()
     end
 
     if self:collideSpike() then
-        print(self.posX, 1, 9, 7)
         run()
     end
 
+    if(self:collideX(TILE_FLAGS_ZOMBIE["button"])) then
+        run()
+    end
     --------
 
     -- VERTICAL MOVEMENT
@@ -295,11 +322,13 @@ function Zombie:setDeactivating()
     self.deactivating = true
 end
 
-function Zombie:setInteract()
+function Zombie:setInteract(obj)
+    self.interactable = obj
     self.interact = true
 end
 
 function Zombie:unsetInteract()
+    self.interactable = nil
     self.interact = false
 end
 
