@@ -1,6 +1,11 @@
 Ghost = {}
 Ghost.__index = Ghost
 
+TILE_FLAGS_GHOST = {
+    solid = 0,
+    zombieInteraction = 2,
+}
+
 function Ghost:new(config)
     local obj = {
         animSprites = {idle={1, 5}, run={1, 3, 5, 7}, jump={9}, activating={46, 34, 32, 13, 11, 9, 9, 1, 1}, deactivating={1,1, 9,9, 11, 13, 32, 34, 46}},
@@ -42,6 +47,7 @@ function Ghost:update()
     self:movement()
     self:animationState()
     self:spriteUpdate()
+    self:isNearHuman()
    
 end
 
@@ -122,7 +128,7 @@ function Ghost:movement()
     -- -- self.posX = ceil(self.posX + self.speedX)
     self.posX = self.posX + self.speedX
 
-    if self:collideX() then
+    if self:collideX(TILE_FLAGS_GHOST["solid"]) then
         self.posX = x
     end
 
@@ -152,7 +158,7 @@ function Ghost:movement()
     if btnp(2) and self:canJump() then
         self.speedY = -self.jumpSpeed
 
-    elseif self:collideY() then -- collideY() -- cause it might also touch the top / ceiling
+    elseif self:collideY(TILE_FLAGS_GHOST["solid"]) then -- collideY() -- cause it might also touch the top / ceiling
         self.speedY = 0
         self.posY = y
         -- print("hello")
@@ -160,74 +166,74 @@ function Ghost:movement()
     ----------
 end
 
-function Ghost:collideLeft()
+function Ghost:collideLeft(tileBit)
     local left = self.posX + 2
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(left/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
 
     return false
 end
 
-function Ghost:collideRight()
+function Ghost:collideRight(tileBit)
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
-    if fget(mget(right/8, top/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
 
     return false
 end
 
-function Ghost:collideX()
+function Ghost:collideX(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
     -- Verifica os 4 cantos horizontalmente
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(right/8, top/8), 0) then return true end
-    if fget(mget(left/8, bottom/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
 
     return false
 end
 
-function Ghost:collideUp()
+function Ghost:collideUp(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
 
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(right/8, top/8), 0) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
     return false
 end
 
-function Ghost:collideDown()
+function Ghost:collideDown(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local bottom = self.posY + 2 * 8 -- self.posY + 2 * 8 - 1
 
-    if fget(mget(left/8, bottom/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
     return false
 end
 
-function Ghost:collideY()
+function Ghost:collideY(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1 -- local bottom = self.posY + 2 * 8
 
     -- Verifica os 4 cantos verticalmente
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(right/8, top/8), 0) then return true end
-    if fget(mget(left/8, bottom/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
 
     return false
 end
@@ -237,7 +243,7 @@ function Ghost:canJump()
 end
 
 function Ghost:isOnFloor()
-    return self:collideDown()
+    return self:collideDown(TILE_FLAGS_GHOST["solid"])
 end
 
 function Ghost:animationState()
@@ -322,3 +328,13 @@ function Ghost:isAnimLoop()
     return self.currAnimString == "idle" or self.currAnimString == "run" or self.currAnimString == "jump"
 end
 
+function Ghost:isNearHuman()
+    if self:collideRight(TILE_FLAGS_GHOST["zombieInteraction"]) then
+        self:setInteract()
+    else
+        self:unsetInteract()
+    end
+    return self.interact
+end
+
+-- then we check if is interact and we press sth happens :)

@@ -8,7 +8,8 @@ function _init()
     --     height = 2,
     -- })
     -- spriteAnim:play()
-    player = Zombie:new({})
+    player = Ghost:new({})
+    zombie = Zombie:new({})
 
 end
 
@@ -28,6 +29,7 @@ end
 -- update runs every frame
 function _update()
     player:update()
+    zombie:update()
 end
 
 -- draw runs every frame
@@ -43,6 +45,7 @@ function _draw()
     -- print(player.animSprites.currAnimSprite) -- nil
     
     player:draw()
+    zombie:draw()
     -- print(tostring(player.activating))
     -- print(tostring(player:collideY()))
     -- player.animSprites.currAnimSprite.play()
@@ -59,6 +62,8 @@ function _draw()
         rectfill(0, 0, #text * 4, 6, 1) -- 1 is bg_color = 
         print(text, 1, 1, 7)
     end
+
+    -- print(player.interact)
 
     restartText = "press q to restart"
     rectfill(-1, 121, #restartText * 4, 128, 1)

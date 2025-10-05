@@ -1,12 +1,9 @@
 pico-8 cartridge // http://www.pico-8.com
 version 41
 __lua__
---#include src/main.lua
---#include src/player.lua
---#include src/anim_sprite.lua
-#include src/particle_test.lua
-#include src/particle_system.lua
-
+#include src/main.lua
+#include src/player.lua
+#include src/zombie.lua
 
 __gfx__
 00000000000000000000000000000111111100000000011111110000000000000000000000000000000000000000000000000000000011111110000000000000

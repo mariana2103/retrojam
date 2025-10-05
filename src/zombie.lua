@@ -1,13 +1,21 @@
 Zombie = {}
 Zombie.__index = Zombie
 
+TILE_FLAGS_ZOMBIE = {
+    solid = 1,
+    button = 4,
+    push = 5,
+    elevator = 6,
+    spikes = 7,
+}
+
 function Zombie:new(config)
     local obj = {
         animSprites = {idle={64, 66}, run={66,68}, jump={78}, activating={70, 72, 74, 76, 64}, deactivating={64,64, 96, 96, 98, 98, 100, 102, 104}},
         currAnimString = "activating",
         currAnimFrameInd = 1,
         animSpeed = config.animSpeed or 0.2,
-        posX = config.posX or 63,
+        posX = config.posX or 80,
         posY = config.posY or 32,
         maxSpeedX = config.maxSpeedX or 2,
         maxSpeedY = config.maxSpeedY or 5,
@@ -20,7 +28,7 @@ function Zombie:new(config)
         deactivating = false, -- bool deactivating will tell when the Zombie should deactivating into zombie
         activating = true,
         interact = false,
-        playing = true,
+        playing = false,
         paused = false,
         flipX = false,
     }
@@ -122,7 +130,7 @@ function Zombie:movement()
     -- -- self.posX = ceil(self.posX + self.speedX)
     self.posX = self.posX + self.speedX
 
-    if self:collideX() then
+    if self:collideX(TILE_FLAGS_ZOMBIE["solid"]) then
         self.posX = x
     end
 
@@ -152,7 +160,7 @@ function Zombie:movement()
     if btnp(2) and self:canJump() then
         self.speedY = -self.jumpSpeed
 
-    elseif self:collideY() then -- collideY() -- cause it might also touch the top / ceiling
+    elseif self:collideY(TILE_FLAGS_ZOMBIE["solid"]) then -- collideY() -- cause it might also touch the top / ceiling
         self.speedY = 0
         self.posY = y
         -- print("hello")
@@ -160,74 +168,74 @@ function Zombie:movement()
     ----------
 end
 
-function Zombie:collideLeft()
+function Zombie:collideLeft(tileBit)
     local left = self.posX + 2
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
-    if fget(mget(left/8, top/8), 1) then return true end
-    if fget(mget(left/8, bottom/8), 1) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
 
     return false
 end
 
-function Zombie:collideRight()
+function Zombie:collideRight(tileBit)
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
-    if fget(mget(right/8, top/8), 1) then return true end
-    if fget(mget(right/8, bottom/8), 1) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
 
     return false
 end
 
-function Zombie:collideX()
+function Zombie:collideX(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
     -- Verifica os 4 cantos horizontalmente
-    if fget(mget(left/8, top/8), 1) then return true end
-    if fget(mget(right/8, top/8), 1) then return true end
-    if fget(mget(left/8, bottom/8), 1) then return true end
-    if fget(mget(right/8, bottom/8), 1) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
 
     return false
 end
 
-function Zombie:collideUp()
+function Zombie:collideUp(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
 
-    if fget(mget(left/8, top/8), 1) then return true end
-    if fget(mget(right/8, top/8), 1) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
     return false
 end
 
-function Zombie:collideDown()
+function Zombie:collideDown(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local bottom = self.posY + 2 * 8 -- self.posY + 2 * 8 - 1
 
-    if fget(mget(left/8, bottom/8), 1) then return true end
-    if fget(mget(right/8, bottom/8), 1) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
     return false
 end
 
-function Zombie:collideY()
+function Zombie:collideY(tileBit)
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1 -- local bottom = self.posY + 2 * 8
 
     -- Verifica os 4 cantos verticalmente
-    if fget(mget(left/8, top/8), 1) then return true end
-    if fget(mget(right/8, top/8), 1) then return true end
-    if fget(mget(left/8, bottom/8), 1) then return true end
-    if fget(mget(right/8, bottom/8), 1) then return true end
+    if fget(mget(left/8, top/8), tileBit) then return true end
+    if fget(mget(right/8, top/8), tileBit) then return true end
+    if fget(mget(left/8, bottom/8), tileBit) then return true end
+    if fget(mget(right/8, bottom/8), tileBit) then return true end
 
     return false
 end
@@ -237,7 +245,7 @@ function Zombie:canJump()
 end
 
 function Zombie:isOnFloor()
-    return self:collideDown()
+    return self:collideDown(TILE_FLAGS_ZOMBIE["solid"])
 end
 
 function Zombie:animationState()
@@ -320,4 +328,33 @@ end
 
 function Zombie:isAnimLoop()
     return self.currAnimString == "idle" or self.currAnimString == "run" or self.currAnimString == "jump"
+end
+
+function Zombie:canPressButton()
+    if self.speedX > 0 and self:collideRight(TILE_FLAGS_ZOMBIE["button"]) then
+        self:setInteract()
+    elseif self.speedX < 0 and self:collideLeft(TILE_FLAGS_ZOMBIE["button"]) then
+        self:setInteract()
+    end
+    return self.interact
+end
+
+function Zombie:canPushSolid()
+    if self.speedX > 0 and self:collideRight(TILE_FLAGS_ZOMBIE["push"]) then
+        self:setInteract()
+    elseif self.speedX < 0 and self:collideLeft(TILE_FLAGS_ZOMBIE["push"]) then
+        self:setInteract()
+    end
+    return self.interact
+end
+
+function Zombie:elevatorCollide()
+    if self:collideDown(TILE_FLAGS_ZOMBIE["elevator"]) then
+        self:setInteract()
+    end
+    return self.interact
+end
+
+function Zombie:spikesCollide()
+    -- a little more anoying i guess
 end
