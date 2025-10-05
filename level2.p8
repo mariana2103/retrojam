@@ -2,7 +2,7 @@ pico-8 cartridge // http://www.pico-8.com
 version 41
 __lua__
 #include src/particle_system.lua
-#include src/main.lua
+#include src/level2_main.lua
 #include src/zombie.lua
 #include src/ghost.lua
 #include src/button.lua
