@@ -3,7 +3,7 @@ Ghost.__index = Ghost
 
 function Ghost:new(config)
     local obj = {
-        animSprites = {idle={1, 5}, run={1, 3, 5, 7}, jump={9}, activating={34, 32, 13, 11, 9, 9, 1, 1}, deactivating={1,1, 9,9, 11, 13, 32, 34}},
+        animSprites = {idle={1, 5}, run={1, 3, 5, 7}, jump={9}, activating={46, 34, 32, 13, 11, 9, 9, 1, 1}, deactivating={1,1, 9,9, 11, 13, 32, 34, 46}},
         currAnimString = "activating",
         currAnimFrameInd = 1,
         animSpeed = config.animSpeed or 0.2,
@@ -34,6 +34,7 @@ function Ghost:update()
     -- self:spriteUpdate()
 
     if self.deactivating or self.activating then
+        self:animationState()
         self:spriteUpdate()
         return
     end
@@ -55,6 +56,7 @@ function Ghost:spriteUpdate()
         self:animReset()
         if not self:isAnimLoop() then
             self:animStop()
+            self.currAnimFrameInd = #self.animSprites[self.currAnimString]
         end
     end
   end
@@ -233,8 +235,10 @@ function Ghost:animationState()
     local tempAnimString = self.currAnimString
 
     -- if this is true, we dont want to change anything
-    if self.deactivating or self.activating then
-        
+    if self.deactivating then
+        tempAnimString = "deactivating"
+    elseif self.activating then
+        tempAnimString = "activating"
     elseif not self:isOnFloor() then
         tempAnimString = "jump"
     elseif self.speedX == 0 and self.speedY == 0 then
@@ -252,7 +256,6 @@ end
 
 function Ghost:setDeactivating()
     self.deactivating = true
-    self.currAnimString = "deactivating"
 end
 
 function Ghost:setInteract()
@@ -265,7 +268,6 @@ end
 
 function Ghost:setActivating()
     self.activating = true
-    self.currAnimString = "activating"
 end
 
 function Ghost:unsetActivating()
@@ -273,6 +275,7 @@ function Ghost:unsetActivating()
 end
 
 function Ghost:animPlay()
+  self:animReset()
   self.playing = true
   self.paused = false
 end
@@ -284,7 +287,6 @@ function Ghost:animStop()
 --   end
   self.playing = false
   self.paused = false
-  self:animReset()
   self.timer = 0
   self:unsetActivating()
 end
