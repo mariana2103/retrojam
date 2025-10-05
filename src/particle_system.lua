@@ -1,10 +1,6 @@
 -- advanced particle system
 -- blog.ccatgames.com
 
-function _init()
-  make_sparks_ps(64,64)
-end
-
 -- function _update()
 --     update_psystems()
 
@@ -77,8 +73,8 @@ function waterfall_demo()
     make_waterfall_ps(rnd(107)+10,rnd(50)+10)
 end
 
-function starfield_demo()
-    make_starfield_ps()
+function starfield_demo(size)
+    make_starfield_ps(size)
 end
 
 function warp_demo()
@@ -237,7 +233,7 @@ function make_3dwarp_ps()
     )
 end
 
-function make_starfield_ps()
+function make_starfield_ps(size)
     local ps = make_psystem(4,6, 1,2,0.5,0.5)
     ps.autoremove = false
     add(ps.emittimers,
@@ -249,13 +245,13 @@ function make_starfield_ps()
     add(ps.emitters, 
         {
             emitfunc = emitter_box,
-            params = { minx = 125, maxx = 127, miny = 0, maxy= 127, minstartvx = -2.0, maxstartvx = -0.5, minstartvy = 0, maxstartvy=0 }
+            params = { minx = 63-size, maxx = 63 + size, miny = 125, maxy= 127, minstartvx =0, maxstartvx = 0, minstartvy = -1.5, maxstartvy= -0.5 }
         }
     )
     add(ps.drawfuncs,
         {
             drawfunc = draw_ps_pixel,
-            params = { colors = {7,6,7,6,7,6,6,7,6,7,7,6,6,7} }
+            params = { colors = {13,1,13,1,13,7,1,13,1,13,13,1,1,13} }
         }
     )
 end
