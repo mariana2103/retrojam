@@ -188,7 +188,7 @@ function Zombie:movement()
             run()
         end
         if level == 3 then
-            load("gameover.p8")
+            load("game_over.p8")
             run()
         end
 
