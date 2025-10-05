@@ -176,8 +176,7 @@ function Ghost:movement()
             load("level3.p8")
             run()
         elseif level == 3 then
-            level = 1
-            load("level1.p8")
+            load("gameover.p8")
             run()
         end
     end
