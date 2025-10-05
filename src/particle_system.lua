@@ -73,8 +73,8 @@ function waterfall_demo()
     make_waterfall_ps(rnd(107)+10,rnd(50)+10)
 end
 
-function starfield_demo(size)
-    make_starfield_ps(size)
+function starfield_demo(size, shiftx, shifty, ca, cb, cc)
+    make_starfield_ps(size, shiftx, shifty, ca, cb, cc)
 end
 
 function warp_demo()
@@ -233,27 +233,28 @@ function make_3dwarp_ps()
     )
 end
 
-function make_starfield_ps(size)
-    local ps = make_psystem(4,6, 1,2,0.5,0.5)
+function make_starfield_ps(size, shiftX, shiftY, color_a, color_b, color_c)
+    local ps = make_psystem(1,1.1, 1,2,0.5,0.5)
     ps.autoremove = false
     add(ps.emittimers,
         {
             timerfunc = emittimer_constant,
-            params = {nextemittime = time(), speed = 0.01}
+            params = {nextemittime = time(), speed = 0.1}
         }
     )
     add(ps.emitters, 
         {
             emitfunc = emitter_box,
-            params = { minx = 63-size, maxx = 63 + size, miny = 125, maxy= 127, minstartvx =0, maxstartvx = 0, minstartvy = -1.5, maxstartvy= -0.5 }
+            params = { minx = shiftX - size, maxx = shiftX + size, miny = shiftY - 5, maxy= shiftY + 5, minstartvx = 0, maxstartvx = 0, minstartvy = -0.8, maxstartvy= 0 }
         }
     )
     add(ps.drawfuncs,
         {
             drawfunc = draw_ps_pixel,
-            params = { colors = {13,1,13,1,13,7,1,13,1,13,13,1,1,13} }
+            params = { colors = {color_a,color_b,color_a,color_b,color_a,color_c,color_b,color_a,color_b,color_a,color_a,color_b,color_b,color_a} }
         }
     )
+    
 end
 
 function make_waterfall_ps(ex,ey)
