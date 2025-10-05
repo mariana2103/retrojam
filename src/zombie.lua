@@ -116,7 +116,7 @@ function Zombie:draw()
     self:spriteDraw(self.posX, self.posY)
 
     if self.currAnimString == "activating" and self.playing and not self.paused then
-        text = "press a to leave zombie body" 
+        text = "press down to leave zombie body" 
         rectfill(0, 8, #text * 4, 14, 1) -- 1 is bg_color = 
         print(text, 1, 9, 7)
 
