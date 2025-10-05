@@ -14,13 +14,14 @@ function Button:new(config)
 end
 
 function Button:onPressed()
-if self.isOn then
-        self.currentStateSpr = self.states[2]
-        self.isOn = false
-    else
-        self.currentStateSpr = self.states[1]
-        self.isOn = true
-    end
+    sfx(1)
+    if self.isOn then
+            self.currentStateSpr = self.states[2]
+            self.isOn = false
+        else
+            self.currentStateSpr = self.states[1]
+            self.isOn = true
+        end
     
 end
 

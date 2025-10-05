@@ -186,8 +186,9 @@ function Ghost:movement()
     -- end
 
     if btnp(2) and self:canJump() then
+        sfx(0)
         self.speedY = -self.jumpSpeed
-
+        
     elseif self:collideY(TILE_FLAGS_GHOST["solid"]) then -- collideY() -- cause it might also touch the top / ceiling
         self.speedY = 0
         self.posY = y
@@ -340,6 +341,7 @@ function Ghost:animStop()
   end
   if self.currAnimString == "deactivating" then
     if self.interactable ~= nil then
+        sfx(2, 0, 0, 7)
         self.interactable.ghost = self
         self.interactable.playing = true
     end

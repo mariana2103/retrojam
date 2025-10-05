@@ -9,6 +9,8 @@ function _init()
     -- })
     -- spriteAnim:play()
 
+    music(0, 1)
+
     player = Ghost:new({})
 
     zombie = Zombie:new({
