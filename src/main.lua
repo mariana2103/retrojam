@@ -26,6 +26,7 @@ function _init()
         portalBeginY = 12,
         column_size = 12
     })
+    music(0, 1)
 
     starfield_demo(10, 80, 60, 13,1 ,7)
 end
