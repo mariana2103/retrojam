@@ -11,13 +11,7 @@ function _init()
         posY = 88.4
     })
 
-    button = Button:new({
-        posX = 70,
-        posY = 40,
-        portalX = 8,
-        portalBeginY = 12,
-        column_size = 5
-    })
+
     music(0, 1)
 
     --starfield_demo(7, 104, 100, 13,1 ,7)
@@ -28,7 +22,6 @@ function _update()
     player:update()
     zombie:update()
     player:IsNearHuman({{x=zombie.posX, y=zombie.posY}}, {zombie})
-    zombie:IsNearButton({{x=button.posX, y= button.posY}}, {button})
 
     if btn(4) then 
         run()
@@ -48,7 +41,7 @@ function _draw()
     -- print(tostr(getmetatable(idle)))
     -- print(player.animSprites.currAnimSprite) -- nil
     
-    button:draw()
+
     player:draw()
     zombie:draw()
 
