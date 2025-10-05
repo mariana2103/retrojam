@@ -24,7 +24,7 @@
             self.isOn = false
         else
             self.currentStateSpr = self.states[1]
-            fill_column_up(self.portalX, self.portalBeginY,self.column_size, 130)
+            fill_column_up(self.portalX, self.portalBeginY,self.column_size, 163)
             self.isOn = true
         end
             
