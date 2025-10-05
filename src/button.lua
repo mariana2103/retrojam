@@ -33,8 +33,6 @@
     function Button:draw()
         map(0, 0, 0, 0, 128, 128)
         spr(self.currentStateSpr, self.posX, self.posY)
-        print(self.portalX, 20,40)
-        print(self.portalBeginY, 40,40)
     end
 
 
