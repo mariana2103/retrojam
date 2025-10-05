@@ -1,7 +1,7 @@
-Player = {}
-Player.__index = Player
+Ghost = {}
+Ghost.__index = Ghost
 
-function Player:new(config)
+function Ghost:new(config)
     local obj = {
         animSprites = config.animSprites or {},
         currAnimSprite = config.animSprites.idle or nil,
@@ -15,27 +15,28 @@ function Player:new(config)
         accel = config.accel or 0.5,
         gravity = config.gravity or 1,
         revive = false, -- bool revive will tell when the ghost should revive into zombie
+        dead = true,
         interact = false,
     }
-    setmetatable(obj, Player)
+    setmetatable(obj, Ghost)
     return obj
 end
 
-function Player:update()
+function Ghost:update()
     self:movement()
     if self.currAnimSprite then
         self.currAnimSprite:update()
     end
 end
 
-function Player:draw()
+function Ghost:draw()
     if self.currAnimSprite then
         self.currAnimSprite:draw(flr(self.posX + 0.5), flr(self.posY + 0.5))
         -- self.currAnimSprite:draw(self.posX, self.posY)
     end
 end
 
-function Player:movement()
+function Ghost:movement()
     local x = self.posX
     local y = self.posY
 
@@ -109,7 +110,7 @@ function Player:movement()
     ----------
 end
 
-function Player:collideLeft()
+function Ghost:collideLeft()
     local left = self.posX + 2
     local top = self.posY
     local bottom = self.posY + self.currAnimSprite.height * 8 - 1
@@ -120,7 +121,7 @@ function Player:collideLeft()
     return false
 end
 
-function Player:collideRight()
+function Ghost:collideRight()
     local right = self.posX + self.currAnimSprite.width * 7
     local top = self.posY
     local bottom = self.posY + self.currAnimSprite.height * 8 - 1
@@ -131,7 +132,7 @@ function Player:collideRight()
     return false
 end
 
-function Player:collideX()
+function Ghost:collideX()
     local left = self.posX + 2
     local right = self.posX + self.currAnimSprite.width * 7
     local top = self.posY
@@ -146,7 +147,7 @@ function Player:collideX()
     return false
 end
 
-function Player:collideUp()
+function Ghost:collideUp()
     local left = self.posX + 2
     local right = self.posX + self.currAnimSprite.width * 7
     local top = self.posY
@@ -156,7 +157,7 @@ function Player:collideUp()
     return false
 end
 
-function Player:collideDown()
+function Ghost:collideDown()
     local left = self.posX + 2
     local right = self.posX + self.currAnimSprite.width * 7
     local bottom = self.posY + self.currAnimSprite.height * 8 - 1 -- self.posY + self.currAnimSprite.height * 8 - 1
@@ -166,7 +167,7 @@ function Player:collideDown()
     return false
 end
 
-function Player:collideY()
+function Ghost:collideY()
     local left = self.posX + 2
     local right = self.posX + self.currAnimSprite.width * 7
     local top = self.posY
@@ -181,15 +182,15 @@ function Player:collideY()
     return false
 end
 
-function Player:canJump()
+function Ghost:canJump()
     return self:isOnFloor()
 end
 
-function Player:isOnFloor()
+function Ghost:isOnFloor()
     return self:collideDown()
 end
 
-function Player:animationState()
+function Ghost:animationState()
     if not self:inOnFloor() then
         self.currAnimSprite = self.animSprites.jump
     elseif self.speedX == 0 and self.speedY == 0 then
@@ -201,14 +202,30 @@ function Player:animationState()
     end
 end
 
-function Player:activateRevive()
+function Ghost:setRevive()
     self.revive = true
+    self.currAnimSprite = self.animSprites.revive
 end
 
-function Player:setInteract()
+function Ghost:unsetRevive()
+    self.revive = false
+    self.currAnimSprite = self.animSprites.idle
+end
+
+function Ghost:setInteract()
     self.interact = true
 end
 
-function Player:unsetInteract()
+function Ghost:unsetInteract()
     self.interact = false
+end
+
+function Ghost:setDead()
+    self.dead = true
+    self.currAnimSprite = self.animSprites.dead
+end
+
+function Ghost:unsetDead()
+    self.dead = false
+    self.currAnimSprite = self.animSprites.idle
 end

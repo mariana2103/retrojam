@@ -6,11 +6,11 @@ function SpriteAnim:new(config)
   local obj = {
     frames = config.frames or {1},
     speed = config.speed or 0.2,
-    loop = config.loop ~= false,
+    loop = config.loop or false,
     width = config.width or 1,
     height = config.height or 1,
     timer = 0,
-    current = config.frames[1] or 1,
+    current = 1,
     playing = false,
     paused = false,
     flipX = false
@@ -25,13 +25,13 @@ function SpriteAnim:update()
   self.timer = self.timer + self.speed
   if self.timer >= 1 then
     self.timer = 0
-    self.current = self.current + self.width
+    self.current = self.current + 1
 
     if self.current > #self.frames then
       if self.loop then
         self:reset()
       else
-        self.current = #self.frames
+        self:reset()
         self:stop()
       end
     end
@@ -67,5 +67,5 @@ function SpriteAnim:unpause()
 end 
 
 function SpriteAnim:reset()
-  self.current = self.frames[1]
+  self.current = 1
 end
