@@ -134,6 +134,11 @@ function Zombie:movement()
         self.posX = x
     end
 
+    if self:collideSpike() then
+        print(self.posX, 1, 9, 7)
+        run()
+    end
+
     --------
 
     -- VERTICAL MOVEMENT
@@ -238,6 +243,19 @@ function Zombie:collideY(tileBit)
     if fget(mget(right/8, bottom/8), tileBit) then return true end
 
     return false
+end
+
+function Zombie:collideSpike()
+    local left = self.posX - 3
+    local right = self.posX + 10
+    local top = self.posY
+    local bottom = self.posY + 2 * 7 - 1
+
+    if fget(mget(left/8, top/8), 7) then return true end
+    if fget(mget(right/8, top/8), 7) then return true end
+    if fget(mget(left/8, bottom/8), 7) then return true end
+    if fget(mget(right/8, bottom/8), 7) then return true end
+    
 end
 
 function Zombie:canJump()
