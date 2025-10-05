@@ -15,7 +15,7 @@ function _init()
     })
 
     zombie = Zombie:new({
-        posX = 25,
+        posX = 15,
         posY = 88.4
     })
 
