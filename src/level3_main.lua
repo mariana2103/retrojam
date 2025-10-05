@@ -1,4 +1,7 @@
 function _init()
+
+    level = 3;
+    
     player = Ghost:new({
         posX = 10,
         posY = 80
