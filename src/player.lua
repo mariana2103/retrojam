@@ -198,7 +198,7 @@ end
 function Ghost:collideDown()
     local left = self.posX + 2
     local right = self.posX + 2 * 7
-    local bottom = self.posY + 2 * 8 - 1 -- self.posY + 2 * 8 - 1
+    local bottom = self.posY + 2 * 8 -- self.posY + 2 * 8 - 1
 
     if fget(mget(left/8, bottom/8), 0) then return true end
     if fget(mget(right/8, bottom/8), 0) then return true end
@@ -209,7 +209,7 @@ function Ghost:collideY()
     local left = self.posX + 2
     local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + 2 * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1 -- local bottom = self.posY + 2 * 8
 
     -- Verifica os 4 cantos verticalmente
     if fget(mget(left/8, top/8), 0) then return true end
@@ -230,15 +230,23 @@ end
 
 function Ghost:animationState()
 
+    local tempAnimString = self.currAnimString
+
     -- if this is true, we dont want to change anything
     if self.deactivating or self.activating then
-        return 
+        
     elseif not self:isOnFloor() then
-        self.currAnimString = "jump"
+        tempAnimString = "jump"
     elseif self.speedX == 0 and self.speedY == 0 then
-        self.currAnimString = "idle"
+        tempAnimString = "idle"
     elseif self.speedX ~= 0 then
-        self.currAnimString = "run"
+        tempAnimString = "run"
+    end
+
+    if tempAnimString ~= self.currAnimString then
+        self:animStop()
+        self.currAnimString = tempAnimString
+        self:animPlay()
     end
 end
 
