@@ -16,7 +16,7 @@ function Ghost:new(config)
         posY = config.posY or 30,
         maxSpeedX = config.maxSpeedX or 2,
         maxSpeedY = config.maxSpeedY or 5,
-        jumpSpeed = config.jumpSpeed or 5,
+        jumpSpeed = config.jumpSpeed or 7,
         speedX = 0,
         speedY = 0,
         timer = 0,
@@ -62,10 +62,11 @@ end
 
 function Ghost:IsNearHuman(humansPos, humans)
     for i, humanPos in ipairs(humansPos) do
-        if self.flipX == false and self:collideRightPos(humanPos) and not humans[i].used then
+        local inRange = (humanPos.y - self.posY) < 7
+        if self.flipX == false and self:collideRightPos(humanPos) and not humans[i].used and inRange then
             self:setInteract(humans[i])
             return self.interact
-        elseif self.flipX == true and self:collideLeftPos(humanPos) and not humans[i].used then
+        elseif self.flipX == true and self:collideLeftPos(humanPos) and not humans[i].used and inRange then
             self:setInteract(humans[i])
             return self.interact
         end
@@ -107,7 +108,7 @@ function Ghost:draw()
     self:spriteDraw(self.posX, self.posY)
 
     if self.currAnimString == "deactivating" and self.playing and not self.paused then
-        text = "press a to leave zombie body" 
+        text = "press down to leave zombie body" 
         rectfill(0, 8, #text * 4, 14, 1) -- 1 is bg_color = 
         print(text, 1, 9, 7)
 

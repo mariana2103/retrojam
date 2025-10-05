@@ -19,7 +19,7 @@ function Zombie:new(config)
         posY = config.posY or 48,
         maxSpeedX = config.maxSpeedX or 2,
         maxSpeedY = config.maxSpeedY or 5,
-        jumpSpeed = config.jumpSpeed or 5,
+        jumpSpeed = config.jumpSpeed or 7,
         speedX = 0,
         speedY = 0,
         timer = 0,
@@ -69,10 +69,11 @@ end
 
 function Zombie:IsNearButton(buttonPos, buttons)
     for i, buttonPos in ipairs(buttonPos) do
-        if self.flipX == false and self:collideRightPos(buttonPos) then
+        local inRange = (buttonPos.y - self.posY) < 13
+        if self.flipX == false and self:collideRightPos(buttonPos) and inRange then
             self:setInteract(buttons[i])
             return self.interact
-        elseif self.flipX == true and self:collideLeftPos(buttonPos) then
+        elseif self.flipX == true and self:collideLeftPos(buttonPos) and inRange then
             self:setInteract(buttons[i])
             return self.interact
         end
@@ -115,7 +116,7 @@ function Zombie:draw()
     self:spriteDraw(self.posX, self.posY)
 
     if self.currAnimString == "activating" and self.playing and not self.paused then
-        text = "press a to leave zombie body" 
+        text = "press down to leave zombie body" 
         rectfill(0, 8, #text * 4, 14, 1) -- 1 is bg_color = 
         print(text, 1, 9, 7)
 

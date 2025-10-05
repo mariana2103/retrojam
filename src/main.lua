@@ -9,20 +9,22 @@ function _init()
     -- })
     -- spriteAnim:play()
 
-    music(0, 1)
-
-    player = Ghost:new({})
-
-    zombie = Zombie:new({
-        posX = 30,
-        posY = 48.4
+    player = Ghost:new({
+        posX = 10,
+        posY = 80
     })
 
-    --zombie = Zombie:new({})
+    zombie = Zombie:new({
+        posX = 15,
+        posY = 88.4
+    })
 
     button = Button:new({
-        posX = 25,
-        posY = 48
+        posX = 50,
+        posY = 60,
+        portalX = 10,
+        portalBeginY = 12,
+        column_size = 12
     })
 
     starfield_demo(10, 80, 60, 13,1 ,7)
@@ -33,10 +35,10 @@ function print_table(tbl, indent)
     for k, v in pairs(tbl) do
         local prefix = tostr(k) .. ": "
         if type(v) == "table" then
-            print(prefix) -- printh prints to the log
-            print_table(v, indent + 1)
+            --print(prefix) -- printh prints to the log
+            --print_table(v, indent + 1)
         else
-            print(prefix .. tostr(v))
+            --print(prefix .. tostr(v))
         end
     end
 end
@@ -73,7 +75,7 @@ function _draw()
     for ps in all(particle_systems) do
         draw_ps(ps)
     end
-    --zombie:draw()
+
     -- print(tostring(player.activating))
     -- print(tostring(player:collideY()))
     -- player.animSprites.currAnimSprite.play()
