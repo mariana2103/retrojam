@@ -23,7 +23,7 @@ function Zombie:new(config)
         speedX = 0,
         speedY = 0,
         timer = 0,
-        accel = config.accel or 0.5,
+        accel = config.accel or 1,
         gravity = config.gravity or 1,
         deactivating = false, -- bool deactivating will tell when the Zombie should deactivating into zombie
         activating = true,
@@ -172,6 +172,27 @@ function Zombie:movement()
     end
 
     if self:collideSpike() then
+
+        run()
+    end
+
+    if self:finishButton() then
+        if level == 1 then
+            level = 2
+            load("level2.p8")
+            run()
+        end
+        if level == 2 then
+            level = 3
+            load("level3.p8")
+            run()
+        end
+        if level == 3 then
+            level = 1
+            load("level1.p8")
+            run()
+        end
+
         run()
     end
 
@@ -308,6 +329,19 @@ function Zombie:collideSpike()
     if fget(mget(right/8, top/8), 7) then return true end
     if fget(mget(left/8, bottom/8), 7) then return true end
     if fget(mget(right/8, bottom/8), 7) then return true end
+    
+end
+
+function Zombie:finishButton()
+    local left = self.posX - 3
+    local right = self.posX + 10
+    local top = self.posY
+    local bottom = self.posY + 2 * 7 - 1
+
+    if fget(mget(left/8, top/8), 5) then return true end
+    if fget(mget(right/8, top/8), 5) then return true end
+    if fget(mget(left/8, bottom/8), 5) then return true end
+    if fget(mget(right/8, bottom/8), 5) then return true end
     
 end
 

@@ -8,6 +8,7 @@ function _init()
     --     height = 2,
     -- })
     -- spriteAnim:play()
+    level = 1;
 
     player = Ghost:new({
         posX = 10,
@@ -46,6 +47,7 @@ end
 
 -- update runs every frame
 function _update()
+    
     player:update()
     zombie:update()
     player:IsNearHuman({{x=zombie.posX, y=zombie.posY}}, {zombie})

@@ -163,6 +163,26 @@ function Ghost:movement()
         self.posX = x
     end
 
+    if self:finishButton() then
+        -- ensure `level` exists
+        if not level then level = 1 end
+
+        if level == 1 then
+            level = 2
+            load("level2.p8")
+            run()
+        elseif level == 2 then
+            level = 3
+            load("level3.p8")
+            run()
+        elseif level == 3 then
+            level = 1
+            load("level1.p8")
+            run()
+        end
+    end
+
+
     --------
 
     -- VERTICAL MOVEMENT
@@ -285,6 +305,26 @@ end
 
 function Ghost:canJump()
     return self:isOnFloor()
+end
+
+function Ghost:finishButton()
+    local left = self.posX - 3
+    local right = self.posX + 10
+    local top = self.posY
+    local bottom = self.posY + 2 * 7 - 1
+    -- use integer tile indices
+    local lx = flr(left/8)
+    local rx = flr(right/8)
+    local ty = flr(top/8)
+    local by = flr(bottom/8)
+
+    -- check either flag 5 (push/finish) or 4 (button) to be robust
+    if fget(mget(lx, ty), 5) or fget(mget(lx, ty), 4) then return true end
+    if fget(mget(rx, ty), 5) or fget(mget(rx, ty), 4) then return true end
+    if fget(mget(lx, by), 5) or fget(mget(lx, by), 4) then return true end
+    if fget(mget(rx, by), 5) or fget(mget(rx, by), 4) then return true end
+
+    return false
 end
 
 function Ghost:isOnFloor()

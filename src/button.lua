@@ -30,6 +30,8 @@
             
     end
 
+
+
     function Button:draw()
         map(0, 0, 0, 0, 128, 128)
         spr(self.currentStateSpr, self.posX, self.posY)
