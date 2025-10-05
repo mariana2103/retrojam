@@ -343,6 +343,7 @@ function Ghost:animStop()
     if self.interactable ~= nil then
         self.interactable.ghost = self
         self.interactable.playing = true
+        self.interact = false
     end
   end
   self.playing = false
