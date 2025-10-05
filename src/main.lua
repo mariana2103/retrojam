@@ -8,7 +8,10 @@ function _init()
     --     height = 2,
     -- })
     -- spriteAnim:play()
-    player = Zombie:new({
+
+    player = Ghost:new({})
+
+    zombie = Zombie:new({
         posX = 30,
         posY = 48.4
     })
@@ -39,9 +42,9 @@ end
 -- update runs every frame
 function _update()
     player:update()
-    --zombie:update()
-    --player:IsNearHuman({{x=zombie.posX, y=zombie.posY}}, {zombie})
-    player:IsNearButton({{x=button.posX, y= button.posY}}, {button})
+    zombie:update()
+    player:IsNearHuman({{x=zombie.posX, y=zombie.posY}}, {zombie})
+    zombie:IsNearButton({{x=button.posX, y= button.posY}}, {button})
 
     if btn(4) then 
         run()
@@ -63,6 +66,7 @@ function _draw()
     
     button:draw()
     player:draw()
+    zombie:draw()
 
     for ps in all(particle_systems) do
         draw_ps(ps)
@@ -82,7 +86,7 @@ function _draw()
     if player.interact then
         text = "press x to interact"
         rectfill(0, 0, #text * 4, 6, 1) -- 1 is bg_color = 
-        --print(text, 1, 1, 7)
+        print(text, 1, 1, 7)
         --print(player.interactable)
     end
 
@@ -92,7 +96,7 @@ function _draw()
     rectfill(-1, 121, #restartText * 4, 128, 1)
     print(restartText, 1, 122, 7)
 
-    print(player.interactable)
+    --print(player.interactable)
     --print(zombie.playing)
 
 end

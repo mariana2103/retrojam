@@ -28,10 +28,12 @@ function Zombie:new(config)
         deactivating = false, -- bool deactivating will tell when the Zombie should deactivating into zombie
         activating = true,
         interact = false,
-        playing = true,
+        playing = false,
         paused = false,
         flipX = false,
-        interactable = nil
+        interactable = nil,
+        ghost = nil,
+        used = false
     }
     setmetatable(obj, Zombie)
     return obj
@@ -49,6 +51,15 @@ function Zombie:update()
         self:animationState()
         self:spriteUpdate()
         return
+    end
+
+    -- Leaving zombie
+    if btnp(3) then
+        self.ghost.posX = self.posX
+        self.ghost.posY = self.posY
+        self.used = true
+        self.deactivating = true
+        self.playing = false
     end
 
     self:movement()
@@ -311,7 +322,7 @@ function Zombie:animationState()
     end
 
     if tempAnimString ~= self.currAnimString then
-        self:animStop()
+        --self:animStop()
         self.currAnimString = tempAnimString
         self:animPlay()
     end
@@ -351,10 +362,20 @@ function Zombie:animStop()
 --   if self.activating then
 --     self:unsetActivating()
 --   end
-  self.playing = false
-  self.paused = false
-  self.timer = 0
-  self:unsetActivating()
+    self.playing = false
+    self.paused = false
+    self.timer = 0
+    self:unsetActivating()
+    if self.used then
+        self.ghost:setActivating()
+        self.ghost.deactivating = false
+        self.ghost.activating = true
+        self.ghost.interact = false
+        self.ghost.playing = true
+        self.ghost.paused = false
+        self.ghost.flipX = false
+        self.ghost.interactable = nil
+    end
 end
 
 function Zombie:animPause()

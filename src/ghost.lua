@@ -52,6 +52,9 @@ function Ghost:update()
     self:spriteUpdate()
     -- X
     if btn(5) and self.interact and self.interactable ~= nil then
+        if self.interactable.used then
+            return
+        end
         self:didInteraction()
     end
    
@@ -59,10 +62,10 @@ end
 
 function Ghost:IsNearHuman(humansPos, humans)
     for i, humanPos in ipairs(humansPos) do
-        if self.flipX == false and self:collideRightPos(humanPos) then
+        if self.flipX == false and self:collideRightPos(humanPos) and not humans[i].used then
             self:setInteract(humans[i])
             return self.interact
-        elseif self.flipX == true and self:collideLeftPos(humanPos) then
+        elseif self.flipX == true and self:collideLeftPos(humanPos) and not humans[i].used then
             self:setInteract(humans[i])
             return self.interact
         end
@@ -337,6 +340,7 @@ function Ghost:animStop()
   end
   if self.currAnimString == "deactivating" then
     if self.interactable ~= nil then
+        self.interactable.ghost = self
         self.interactable.playing = true
     end
   end
