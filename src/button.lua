@@ -1,17 +1,20 @@
     Button = {}
     Button.__index = Button
 
-function Button:new(config)
-    local obj = {
-        states  ={177, 178},
-        currentStateSpr = 177,
-        isOn = true,
-        posX = config.posX,
-        posY = config.posY
-    }
-    setmetatable(obj, Button)
-    return obj
-end
+    function Button:new(config)
+        local obj = {
+            states  ={177, 178},
+            currentStateSpr = 177,
+            isOn = true,
+            posX = config.posX,
+            posY = config.posY,
+            portalX = config.portalX,
+            portalBeginY = config.portalBeginY,
+            column_size = config.column_size
+        }
+        setmetatable(obj, Button)
+        return obj
+    end
 
     function Button:onPressed()
         sfx(1)
@@ -41,5 +44,4 @@ end
         local y = start_y - i
         mset(x, y, tile_id)
     end
-
 end
