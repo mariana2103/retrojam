@@ -202,8 +202,9 @@ function Zombie:movement()
     -- end
 
     if btnp(2) and self:canJump() then
+        sfx(0)
         self.speedY = -self.jumpSpeed
-
+        
     elseif self:collideY(TILE_FLAGS_ZOMBIE["solid"]) then -- collideY() -- cause it might also touch the top / ceiling
         self.speedY = 0
         self.posY = y
@@ -368,6 +369,7 @@ function Zombie:animStop()
     self.timer = 0
     self:unsetActivating()
     if self.used then
+        sfx(3)
         self.ghost:setActivating()
         self.ghost.deactivating = false
         self.ghost.activating = true
