@@ -8,17 +8,7 @@ function _init()
     --     height = 2,
     -- })
     -- spriteAnim:play()
-    idle = SpriteAnim:new({frames = {64, 66}, speed = 0.07, loop = true, width = 2, height = 2})
-    run = SpriteAnim:new({frames = {66,68}, speed = 0.2, loop = true, width = 2, height = 2})
-    active = SpriteAnim:new({frames = {70, 72, 74, 76, 64}, speed = 0.1, loop = false, width = 2, height = 2})
-    jump = SpriteAnim:new({frames = {78}, speed = 0.2, loop = false, width = 2, height = 2})
-    dead = SpriteAnim:new({frames = {64, 64, 96, 96, 98, 98, 100, 102, 104}, speed = 0.1, loop = false, width = 2, height = 2})
-    player = Zombie:new({animSprites={idle=idle, 
-    run=run, 
-    active=active,
-    jump=jump, 
-    dead=dead
-    }})
+    player = Ghost:new({})
 
 end
 
@@ -45,12 +35,16 @@ function _draw()
     cls()
     camera(0,0)
     map(0, 0, 0, 0, 128, 128)
+    print(player.currAnimString)
+    -- print_table(player)
     -- print_table(idle, 2) -- these tables exist -- working
     -- print_table(dead, 2)
     -- print(tostr(getmetatable(idle)))
     -- print(player.animSprites.currAnimSprite) -- nil
     
     player:draw()
+    -- print(tostring(player.activating))
+    -- print(tostring(player:collideY()))
     -- player.animSprites.currAnimSprite.play()
 
     -- print("Player can jump: " .. tostring(player:canJump()))

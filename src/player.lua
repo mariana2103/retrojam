@@ -3,8 +3,10 @@ Ghost.__index = Ghost
 
 function Ghost:new(config)
     local obj = {
-        animSprites = config.animSprites or {},
-        currAnimSprite = config.animSprites.idle or nil,
+        animSprites = {idle={1, 5}, run={1, 3, 5, 7}, jump={9}, activating={34, 32, 13, 11, 9, 9, 1, 1}, deactivating={1,1, 9,9, 11, 13, 32, 34}},
+        currAnimString = "activating",
+        currAnimFrameInd = 1,
+        animSpeed = config.animSpeed or 0.2,
         posX = config.posX or 63,
         posY = config.posY or 30,
         maxSpeedX = config.maxSpeedX or 2,
@@ -12,28 +14,64 @@ function Ghost:new(config)
         jumpSpeed = config.jumpSpeed or 5,
         speedX = 0,
         speedY = 0,
+        timer = 0,
         accel = config.accel or 0.5,
         gravity = config.gravity or 1,
-        revive = false, -- bool revive will tell when the ghost should revive into zombie
-        dead = true,
+        deactivating = false, -- bool deactivating will tell when the ghost should deactivating into zombie
+        activating = true,
         interact = false,
+        playing = true,
+        paused = false,
+        flipX = false,
     }
     setmetatable(obj, Ghost)
     return obj
 end
 
 function Ghost:update()
-    self:movement()
-    if self.currAnimSprite then
-        self.currAnimSprite:update()
+
+    -- always update the sprite
+    -- self:spriteUpdate()
+
+    if self.deactivating or self.activating then
+        self:spriteUpdate()
+        return
     end
+
+    self:movement()
+    self:animationState()
+    self:spriteUpdate()
+   
+end
+
+function Ghost:spriteUpdate()
+  if not self.playing or self.paused then return end
+  self.timer = self.timer + self.animSpeed
+  if self.timer >= 1 then
+    self.timer = 0
+    self.currAnimFrameInd = self.currAnimFrameInd + 1
+
+    if self.currAnimFrameInd > #self.animSprites[self.currAnimString] then
+        self:animReset()
+        if not self:isAnimLoop() then
+            self:animStop()
+        end
+    end
+  end
+end
+
+function Ghost:spriteDraw(x, y)
+  spr(self.animSprites[self.currAnimString][self.currAnimFrameInd], x, y, 2, 2, self.flipX)
 end
 
 function Ghost:draw()
-    if self.currAnimSprite then
-        self.currAnimSprite:draw(flr(self.posX + 0.5), flr(self.posY + 0.5))
-        -- self.currAnimSprite:draw(self.posX, self.posY)
-    end
+
+    self:spriteDraw(self.posX, self.posY)
+    
+    -- if self.animSprites[self.currAnimString] then
+    --     self.animSprites[self.currAnimString]:draw(flr(self.posX + 0.5), flr(self.posY + 0.5))
+    --     -- self.animSprites[self.currAnimString]:draw(self.posX, self.posY)
+    -- end
 end
 
 function Ghost:movement()
@@ -44,13 +82,13 @@ function Ghost:movement()
     -- Left / A
     if btn(0) and self.speedX > -self.maxSpeedX then
         self.speedX = self.speedX - self.accel
-        self.currAnimSprite.flipX = true
+        self.flipX = true
     end
 
     -- Right / D
     if btn(1) and self.speedX < self.maxSpeedX then
         self.speedX = self.speedX + self.accel
-        self.currAnimSprite.flipX = false
+        self.flipX = false
     end
 
     if not btn(0) and self.speedX < 0 then
@@ -113,7 +151,7 @@ end
 function Ghost:collideLeft()
     local left = self.posX + 2
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1
 
     if fget(mget(left/8, top/8), 0) then return true end
     if fget(mget(left/8, bottom/8), 0) then return true end
@@ -122,9 +160,9 @@ function Ghost:collideLeft()
 end
 
 function Ghost:collideRight()
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1
 
     if fget(mget(right/8, top/8), 0) then return true end
     if fget(mget(right/8, bottom/8), 0) then return true end
@@ -134,9 +172,9 @@ end
 
 function Ghost:collideX()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1
 
     -- Verifica os 4 cantos horizontalmente
     if fget(mget(left/8, top/8), 0) then return true end
@@ -149,7 +187,7 @@ end
 
 function Ghost:collideUp()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
 
     if fget(mget(left/8, top/8), 0) then return true end
@@ -159,8 +197,8 @@ end
 
 function Ghost:collideDown()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1 -- self.posY + self.currAnimSprite.height * 8 - 1
+    local right = self.posX + 2 * 7
+    local bottom = self.posY + 2 * 8 - 1 -- self.posY + 2 * 8 - 1
 
     if fget(mget(left/8, bottom/8), 0) then return true end
     if fget(mget(right/8, bottom/8), 0) then return true end
@@ -169,9 +207,9 @@ end
 
 function Ghost:collideY()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1
 
     -- Verifica os 4 cantos verticalmente
     if fget(mget(left/8, top/8), 0) then return true end
@@ -191,25 +229,22 @@ function Ghost:isOnFloor()
 end
 
 function Ghost:animationState()
-    if not self:inOnFloor() then
-        self.currAnimSprite = self.animSprites.jump
+
+    -- if this is true, we dont want to change anything
+    if self.deactivating or self.activating then
+        return 
+    elseif not self:isOnFloor() then
+        self.currAnimString = "jump"
     elseif self.speedX == 0 and self.speedY == 0 then
-        self.currAnimSprite = self.animSprites.idle
+        self.currAnimString = "idle"
     elseif self.speedX ~= 0 then
-        self.currAnimSprite = self.animSprites.run
-    elseif self.revive then 
-         self.currAnimSprite = self.animSprites.revive
+        self.currAnimString = "run"
     end
 end
 
-function Ghost:setRevive()
-    self.revive = true
-    self.currAnimSprite = self.animSprites.revive
-end
-
-function Ghost:unsetRevive()
-    self.revive = false
-    self.currAnimSprite = self.animSprites.idle
+function Ghost:setDeactivating()
+    self.deactivating = true
+    self.currAnimString = "deactivating"
 end
 
 function Ghost:setInteract()
@@ -220,12 +255,49 @@ function Ghost:unsetInteract()
     self.interact = false
 end
 
-function Ghost:setDead()
-    self.dead = true
-    self.currAnimSprite = self.animSprites.dead
+function Ghost:setActivating()
+    self.activating = true
+    self.currAnimString = "activating"
 end
 
-function Ghost:unsetDead()
-    self.dead = false
-    self.currAnimSprite = self.animSprites.idle
+function Ghost:unsetActivating()
+    self.activating = false
+end
+
+function Ghost:animPlay()
+  self.playing = true
+  self.paused = false
+end
+
+function Ghost:animStop()
+
+--   if self.activating then
+--     self:unsetActivating()
+--   end
+  self.playing = false
+  self.paused = false
+  self:animReset()
+  self.timer = 0
+  self:unsetActivating()
+end
+
+function Ghost:animPause()
+  if self.playing then
+    self.paused = true
+  end
+end
+
+function Ghost:animUpause()
+  if self.playing then
+    self.paused = false
+  end
+end 
+
+function Ghost:animReset()
+  self.currAnimFrameInd = 1
+  self.timer = 0
+end
+
+function Ghost:isAnimLoop()
+    return self.currAnimString == "idle" or self.currAnimString == "run" or self.currAnimString == "jump"
 end
