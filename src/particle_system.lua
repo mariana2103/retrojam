@@ -5,42 +5,42 @@ function _init()
   make_sparks_ps(64,64)
 end
 
-function _update()
-    update_psystems()
+-- function _update()
+--     update_psystems()
 
-    if (btnp(1)) then
-        currdemo = currdemo + 1
-        if (currdemo>count(demos)) then
-             currdemo = 1
-         end 
-         deleteallps()
-         demos[currdemo].createfunc()
-    end
-    if (btnp(0)) then
-        currdemo = currdemo + 1
-        if (currdemo<=0) then
-             currdemo = count(demos)
-         end 
-         deleteallps()
-         demos[currdemo].createfunc()
-    end
-    if (btnp(5)) then
-        demos[currdemo].createfunc()
-        --make_smoke_ps(rnd(107)+10,rnd(107)+10)
-    end
-end
+--     if (btnp(1)) then
+--         currdemo = currdemo + 1
+--         if (currdemo>count(demos)) then
+--              currdemo = 1
+--          end 
+--          deleteallps()
+--          demos[currdemo].createfunc()
+--     end
+--     if (btnp(0)) then
+--         currdemo = currdemo + 1
+--         if (currdemo<=0) then
+--              currdemo = count(demos)
+--          end 
+--          deleteallps()
+--          demos[currdemo].createfunc()
+--     end
+--     if (btnp(5)) then
+--         demos[currdemo].createfunc()
+--         --make_smoke_ps(rnd(107)+10,rnd(107)+10)
+--     end
+-- end
 
-function _draw()
-    cls()
-    for ps in all(particle_systems) do
-        draw_ps(ps)
-    end
-    print(demos[currdemo].name,0,0,7)
-    print(demos[currdemo].desc,0,8,7)
-    print("left/right to change demo", 0, 112, 5)
-    print("x to spawn particle system",0,120,5)
-    print(stat(1),105,120,3)
-end
+-- function _draw()
+--     cls()
+--     for ps in all(particle_systems) do
+--         draw_ps(ps)
+--     end
+--     print(demos[currdemo].name,0,0,7)
+--     print(demos[currdemo].desc,0,8,7)
+--     print("left/right to change demo", 0, 112, 5)
+--     print("x to spawn particle system",0,120,5)
+--     print(stat(1),105,120,3)
+-- end
 
 function deleteallps()
     for ps in all(particle_systems) do
@@ -65,8 +65,8 @@ function richexplo_demo()
     make_explosion_ps(rx,ry)
 end
 
-function blood_demo(x, y)
-    make_blood_ps(x, y)
+function blood_demo(x, y,num_par, ran, aff_force_y)
+    make_blood_ps(x, y, num_par, ran, aff_force_y)
 end
 
 function smoke_demo()
@@ -295,19 +295,19 @@ function make_waterfall_ps(ex,ey)
     )
 end
 
-function make_blood_ps(ex,ey)
-    local ps = make_psystem(2,3, 1,2,0.5,0.5)
+function make_blood_ps(ex,ey, num_particles, range, affect_force_y)
+    local ps = make_psystem(0.1,0.7, 0.1,2,0.5,0.5)
    
     add(ps.emittimers,
         {
             timerfunc = emittimer_burst,
-            params = { num = 30}
+            params = { num = num_particles}
         }
     )
     add(ps.emitters, 
         {
             emitfunc = emitter_point,
-            params = { x = ex, y = ey, minstartvx = 1, maxstartvx = 3, minstartvy = -3, maxstartvy=-2 }
+            params = { x = ex, y = ey, minstartvx = -range, maxstartvx = range, minstartvy = -2.8, maxstartvy=-2 }
         }
     )
     add(ps.drawfuncs,
@@ -319,7 +319,7 @@ function make_blood_ps(ex,ey)
     add(ps.affectors,
         { 
             affectfunc = affect_force,
-            params = { fx = 0, fy = 0.3 }
+            params = { fx = 0.05, fy = affect_force_y }
         }
     )
     add(ps.affectors,
