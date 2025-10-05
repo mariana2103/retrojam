@@ -171,7 +171,7 @@ end
 function Zombie:collideLeft(tileBit)
     local left = self.posX + 2
     local top = self.posY
-    local bottom = self.posY + 2 * 8 - 1
+    local bottom = self.posY + 2 * 8
 
     if fget(mget(left/8, top/8), tileBit) then return true end
     if fget(mget(left/8, bottom/8), tileBit) then return true end
@@ -182,7 +182,7 @@ end
 function Zombie:collideRight(tileBit)
     local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + 2 * 8 - 1
+    local bottom = self.posY + 2 * 8
 
     if fget(mget(right/8, top/8), tileBit) then return true end
     if fget(mget(right/8, bottom/8), tileBit) then return true end
@@ -330,31 +330,31 @@ function Zombie:isAnimLoop()
     return self.currAnimString == "idle" or self.currAnimString == "run" or self.currAnimString == "jump"
 end
 
-function Zombie:canPressButton()
-    if self.speedX > 0 and self:collideRight(TILE_FLAGS_ZOMBIE["button"]) then
-        self:setInteract()
-    elseif self.speedX < 0 and self:collideLeft(TILE_FLAGS_ZOMBIE["button"]) then
-        self:setInteract()
-    end
-    return self.interact
-end
+-- function Zombie:canPressButton()
+--     if self.speedX > 0 and self:collideRight(TILE_FLAGS_ZOMBIE["button"]) then
+--         self:setInteract()
+--     elseif self.speedX < 0 and self:collideLeft(TILE_FLAGS_ZOMBIE["button"]) then
+--         self:setInteract()
+--     end
+--     return self.interact
+-- end
 
-function Zombie:canPushSolid()
-    if self.speedX > 0 and self:collideRight(TILE_FLAGS_ZOMBIE["push"]) then
-        self:setInteract()
-    elseif self.speedX < 0 and self:collideLeft(TILE_FLAGS_ZOMBIE["push"]) then
-        self:setInteract()
-    end
-    return self.interact
-end
+-- function Zombie:canPushSolid()
+--     if self.speedX > 0 and self:collideRight(TILE_FLAGS_ZOMBIE["push"]) then
+--         self:setInteract()
+--     elseif self.speedX < 0 and self:collideLeft(TILE_FLAGS_ZOMBIE["push"]) then
+--         self:setInteract()
+--     end
+--     return self.interact
+-- end
 
-function Zombie:elevatorCollide()
-    if self:collideDown(TILE_FLAGS_ZOMBIE["elevator"]) then
-        self:setInteract()
-    end
-    return self.interact
-end
+-- function Zombie:elevatorCollide()
+--     if self:collideDown(TILE_FLAGS_ZOMBIE["elevator"]) then
+--         self:setInteract()
+--     end
+--     return self.interact
+-- end
 
-function Zombie:spikesCollide()
-    -- a little more anoying i guess
-end
+-- function Zombie:spikesCollide()
+--     -- a little more anoying i guess
+-- end

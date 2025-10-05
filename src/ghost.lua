@@ -47,8 +47,29 @@ function Ghost:update()
     self:movement()
     self:animationState()
     self:spriteUpdate()
-    self:isNearHuman()
    
+end
+
+function Ghost:IsNearHuman(humansPos)
+    for i, humanPos in pairs(humansPos) do
+        if self.flipX == false and self:collideRightPos(humanPos) then
+            self:setInteract()
+            return self.interact
+        elseif self.flipX == true and self:collideLeftPos(humanPos) then
+            self:setInteract()
+            return self.interact
+        end
+    end
+    self:unsetInteract()
+    return self.interact
+end
+
+function Ghost:collideRightPos(humanPos) 
+    return abs((self.posX + 16) - humanPos.x) < 16
+end
+
+function Ghost:collideLeftPos(humanPos) 
+    return abs(self.posX - (humanPos.x + 16)) < 16
 end
 
 function Ghost:spriteUpdate()
@@ -328,13 +349,13 @@ function Ghost:isAnimLoop()
     return self.currAnimString == "idle" or self.currAnimString == "run" or self.currAnimString == "jump"
 end
 
-function Ghost:isNearHuman()
-    if self:collideRight(TILE_FLAGS_GHOST["zombieInteraction"]) then
-        self:setInteract()
-    else
-        self:unsetInteract()
-    end
-    return self.interact
-end
+-- function Ghost:isNearHuman()
+--     if self:collideRight(TILE_FLAGS_GHOST["zombieInteraction"]) then
+--         self:setInteract()
+--     else
+--         self:unsetInteract()
+--     end
+--     return self.interact
+-- end
 
 -- then we check if is interact and we press sth happens :)

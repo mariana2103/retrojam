@@ -30,6 +30,7 @@ end
 function _update()
     player:update()
     zombie:update()
+    player:IsNearHuman({{x=zombie.posX, y=zombie.posY}})
 end
 
 -- draw runs every frame

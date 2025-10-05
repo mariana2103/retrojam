@@ -2,7 +2,7 @@ pico-8 cartridge // http://www.pico-8.com
 version 41
 __lua__
 #include src/main.lua
-#include src/player.lua
+#include src/ghost.lua
 #include src/zombie.lua
 
 __gfx__
