@@ -27,5 +27,4 @@ end
 
 function Button:draw()
     spr(self.currentStateSpr, self.posX, self.posY)
-    print(self.currentStateSpr, 20,0)
 end
