@@ -321,3 +321,4 @@ end
 function Ghost:isAnimLoop()
     return self.currAnimString == "idle" or self.currAnimString == "run" or self.currAnimString == "jump"
 end
+

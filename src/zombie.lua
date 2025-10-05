@@ -165,8 +165,8 @@ function Zombie:collideLeft()
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(left/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, top/8), 1) then return true end
+    if fget(mget(left/8, bottom/8), 1) then return true end
 
     return false
 end
@@ -176,8 +176,8 @@ function Zombie:collideRight()
     local top = self.posY
     local bottom = self.posY + 2 * 8 - 1
 
-    if fget(mget(right/8, top/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(right/8, top/8), 1) then return true end
+    if fget(mget(right/8, bottom/8), 1) then return true end
 
     return false
 end
@@ -189,10 +189,10 @@ function Zombie:collideX()
     local bottom = self.posY + 2 * 8 - 1
 
     -- Verifica os 4 cantos horizontalmente
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(right/8, top/8), 0) then return true end
-    if fget(mget(left/8, bottom/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, top/8), 1) then return true end
+    if fget(mget(right/8, top/8), 1) then return true end
+    if fget(mget(left/8, bottom/8), 1) then return true end
+    if fget(mget(right/8, bottom/8), 1) then return true end
 
     return false
 end
@@ -202,8 +202,8 @@ function Zombie:collideUp()
     local right = self.posX + 2 * 7
     local top = self.posY
 
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(right/8, top/8), 0) then return true end
+    if fget(mget(left/8, top/8), 1) then return true end
+    if fget(mget(right/8, top/8), 1) then return true end
     return false
 end
 
@@ -212,8 +212,8 @@ function Zombie:collideDown()
     local right = self.posX + 2 * 7
     local bottom = self.posY + 2 * 8 -- self.posY + 2 * 8 - 1
 
-    if fget(mget(left/8, bottom/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, bottom/8), 1) then return true end
+    if fget(mget(right/8, bottom/8), 1) then return true end
     return false
 end
 
@@ -224,10 +224,10 @@ function Zombie:collideY()
     local bottom = self.posY + 2 * 8 - 1 -- local bottom = self.posY + 2 * 8
 
     -- Verifica os 4 cantos verticalmente
-    if fget(mget(left/8, top/8), 0) then return true end
-    if fget(mget(right/8, top/8), 0) then return true end
-    if fget(mget(left/8, bottom/8), 0) then return true end
-    if fget(mget(right/8, bottom/8), 0) then return true end
+    if fget(mget(left/8, top/8), 1) then return true end
+    if fget(mget(right/8, top/8), 1) then return true end
+    if fget(mget(left/8, bottom/8), 1) then return true end
+    if fget(mget(right/8, bottom/8), 1) then return true end
 
     return false
 end
