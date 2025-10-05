@@ -15,8 +15,8 @@ function Zombie:new(config)
         currAnimString = "activating",
         currAnimFrameInd = 1,
         animSpeed = config.animSpeed or 0.2,
-        posX = config.posX or 80,
-        posY = config.posY or 32,
+        posX = config.posX or 30,
+        posY = config.posY or 48,
         maxSpeedX = config.maxSpeedX or 2,
         maxSpeedY = config.maxSpeedY or 5,
         jumpSpeed = config.jumpSpeed or 5,
@@ -273,6 +273,7 @@ function Zombie:animationState()
 end
 
 function Zombie:setDeactivating()
+    self.playing = true
     self.deactivating = true
 end
 

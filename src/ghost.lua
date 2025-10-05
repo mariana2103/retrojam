@@ -28,6 +28,7 @@ function Ghost:new(config)
         playing = true,
         paused = false,
         flipX = false,
+        interactable = nil,
     }
     setmetatable(obj, Ghost)
     return obj
@@ -38,7 +39,9 @@ function Ghost:update()
     -- always update the sprite
     -- self:spriteUpdate()
 
-    if self.deactivating or self.activating then
+    if self.deactivating and not self.playing then
+        return
+    elseif self.deactivating or self.activating then
         self:animationState()
         self:spriteUpdate()
         return
@@ -47,16 +50,20 @@ function Ghost:update()
     self:movement()
     self:animationState()
     self:spriteUpdate()
+    -- X
+    if btn(5) and self.interact and self.interactable ~= nil then
+        self:didInteraction()
+    end
    
 end
 
-function Ghost:IsNearHuman(humansPos)
-    for i, humanPos in pairs(humansPos) do
+function Ghost:IsNearHuman(humansPos, humans)
+    for i, humanPos in ipairs(humansPos) do
         if self.flipX == false and self:collideRightPos(humanPos) then
-            self:setInteract()
+            self:setInteract(humans[i])
             return self.interact
         elseif self.flipX == true and self:collideLeftPos(humanPos) then
-            self:setInteract()
+            self:setInteract(humans[i])
             return self.interact
         end
     end
@@ -83,7 +90,6 @@ function Ghost:spriteUpdate()
         self:animReset()
         if not self:isAnimLoop() then
             self:animStop()
-            self.currAnimFrameInd = #self.animSprites[self.currAnimString]
         end
     end
   end
@@ -292,14 +298,21 @@ function Ghost:animationState()
 end
 
 function Ghost:setDeactivating()
+    self.playing = true
     self.deactivating = true
 end
 
-function Ghost:setInteract()
+function Ghost:unsetDeactivating()
+    self.deactivating = false
+end
+
+function Ghost:setInteract(obj)
+    self.interactable = obj
     self.interact = true
 end
 
 function Ghost:unsetInteract()
+    self.interactable = nil
     self.interact = false
 end
 
@@ -319,13 +332,19 @@ end
 
 function Ghost:animStop()
 
---   if self.activating then
---     self:unsetActivating()
---   end
+  if self.currAnimString == "activating" then
+    self:unsetActivating()
+  end
+  if self.currAnimString == "deactivating" then
+    if self.interactable ~= nil then
+        self.interactable.playing = true
+    end
+  end
   self.playing = false
   self.paused = false
   self.timer = 0
-  self:unsetActivating()
+  self.currAnimFrameInd = #self.animSprites[self.currAnimString]
+--   self:unsetActivating()
 end
 
 function Ghost:animPause()
@@ -359,3 +378,8 @@ end
 -- end
 
 -- then we check if is interact and we press sth happens :)
+
+function Ghost:didInteraction()
+    -- self.interactable:setActivating()
+    self:setDeactivating()
+end

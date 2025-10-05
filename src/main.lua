@@ -30,7 +30,11 @@ end
 function _update()
     player:update()
     zombie:update()
-    player:IsNearHuman({{x=zombie.posX, y=zombie.posY}})
+    player:IsNearHuman({{x=zombie.posX, y=zombie.posY}}, {zombie})
+
+    if btn(4) then 
+        run()
+    end
 end
 
 -- draw runs every frame
@@ -66,9 +70,12 @@ function _draw()
 
     -- print(player.interact)
 
-    restartText = "press q to restart"
+    restartText = "press z to restart"
     rectfill(-1, 121, #restartText * 4, 128, 1)
     print(restartText, 1, 122, 7)
+
+    print(player.interactable)
+    print(zombie.playing)
 
 end
 
