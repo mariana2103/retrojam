@@ -21,7 +21,7 @@ function _init()
     })
     music(0, 1)
 
-    starfield_demo(10, 80, 60, 13,1 ,7)
+    --starfield_demo(10, 80, 60, 13,1 ,7)
 end
 
 
