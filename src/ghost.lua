@@ -63,12 +63,22 @@ function Ghost:spriteUpdate()
 end
 
 function Ghost:spriteDraw(x, y)
-  spr(self.animSprites[self.currAnimString][self.currAnimFrameInd], x, y, 2, 2, self.flipX)
+  spr(self.animSprites[self.currAnimString][self.currAnimFrameInd], flr(x + 0.5), flr(y + 0.5), 2, 2, self.flipX)
 end
 
 function Ghost:draw()
 
     self:spriteDraw(self.posX, self.posY)
+
+    if self.currAnimString == "deactivating" and self.playing and not self.paused then
+        text = "press a to leave zombie body" 
+        rectfill(0, 8, #text * 4, 14, 1) -- 1 is bg_color = 
+        print(text, 1, 9, 7)
+
+        -- text = "press the down arrow \nto leave the zombie body"
+        -- rectfill(0, 8, #text * 2 + 4, 20, 1) -- 1 is bg_color = 
+        -- print(text, 1, 9, 7)
+    end
     
     -- if self.animSprites[self.currAnimString] then
     --     self.animSprites[self.currAnimString]:draw(flr(self.posX + 0.5), flr(self.posY + 0.5))

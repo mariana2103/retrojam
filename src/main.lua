@@ -8,7 +8,7 @@ function _init()
     --     height = 2,
     -- })
     -- spriteAnim:play()
-    player = Ghost:new({})
+    player = Zombie:new({})
 
 end
 
@@ -35,7 +35,7 @@ function _draw()
     cls()
     camera(0,0)
     map(0, 0, 0, 0, 128, 128)
-    print(player.currAnimString)
+    -- print(player.currAnimString)
     -- print_table(player)
     -- print_table(idle, 2) -- these tables exist -- working
     -- print_table(dead, 2)
@@ -56,7 +56,7 @@ function _draw()
     -- this code has to be in the end
     if player.interact then
         text = "press x to interact"
-        rectfill(-1, -1, #text * 4, 6, 1) -- 1 is bg_color = 
+        rectfill(0, 0, #text * 4, 6, 1) -- 1 is bg_color = 
         print(text, 1, 1, 7)
     end
 

@@ -3,41 +3,87 @@ Zombie.__index = Zombie
 
 function Zombie:new(config)
     local obj = {
-        animSprites = config.animSprites or {},
-        currAnimSprite = config.animSprites.active or nil,
+        animSprites = {idle={64, 66}, run={66,68}, jump={78}, activating={70, 72, 74, 76, 64}, deactivating={64,64, 96, 96, 98, 98, 100, 102, 104}},
+        currAnimString = "activating",
+        currAnimFrameInd = 1,
+        animSpeed = config.animSpeed or 0.2,
         posX = config.posX or 63,
-        posY = config.posY or 30,
+        posY = config.posY or 32,
         maxSpeedX = config.maxSpeedX or 2,
         maxSpeedY = config.maxSpeedY or 5,
         jumpSpeed = config.jumpSpeed or 5,
         speedX = 0,
         speedY = 0,
+        timer = 0,
         accel = config.accel or 0.5,
         gravity = config.gravity or 1,
-        active = false, -- bool active will tell when the ghost should active into zombie
-        dead = false,
+        deactivating = false, -- bool deactivating will tell when the Zombie should deactivating into zombie
+        activating = true,
         interact = false,
+        playing = true,
+        paused = false,
+        flipX = false,
     }
     setmetatable(obj, Zombie)
     return obj
 end
 
 function Zombie:update()
-    if not self.dead and self.active then
-        self:movement()
+
+    -- always update the sprite
+    -- self:spriteUpdate()
+
+    if self.deactivating or self.activating then
+        self:animationState()
+        self:spriteUpdate()
+        return
     end
-    if self.currAnimSprite then
-        self.currAnimSprite:update()
+
+    self:movement()
+    self:animationState()
+    self:spriteUpdate()
+   
+end
+
+function Zombie:spriteUpdate()
+  if not self.playing or self.paused then return end
+  self.timer = self.timer + self.animSpeed
+  if self.timer >= 1 then
+    self.timer = 0
+    self.currAnimFrameInd = self.currAnimFrameInd + 1
+
+    if self.currAnimFrameInd > #self.animSprites[self.currAnimString] then
+        self:animReset()
+        if not self:isAnimLoop() then
+            self:animStop()
+            self.currAnimFrameInd = #self.animSprites[self.currAnimString]
+        end
     end
+  end
+end
+
+function Zombie:spriteDraw(x, y)
+  spr(self.animSprites[self.currAnimString][self.currAnimFrameInd], flr(x + 0.5), flr(y + 0.5), 2, 2, self.flipX)
 end
 
 function Zombie:draw()
-    print(self.currAnimSprite)
-    print(self.animSprites.idle)
-    if self.currAnimSprite then
-        self.currAnimSprite:draw(flr(self.posX + 0.5), flr(self.posY + 0.5))
-        -- self.currAnimSprite:draw(self.posX, self.posY)
+
+    self:spriteDraw(self.posX, self.posY)
+
+    if self.currAnimString == "activating" and self.playing and not self.paused then
+        text = "press a to leave zombie body" 
+        rectfill(0, 8, #text * 4, 14, 1) -- 1 is bg_color = 
+        print(text, 1, 9, 7)
+
+        -- text = "press the down arrow \nto leave the zombie body"
+        -- rectfill(0, 8, #text * 2 + 4, 20, 1) -- 1 is bg_color = 
+        -- print(text, 1, 9, 7)
     end
+    
+    -- if self.animSprites[self.currAnimString] then
+    --     self.animSprites[self.currAnimString]:draw(flr(self.posX + 0.5), flr(self.posY + 0.5))
+    --     -- self.animSprites[self.currAnimString]:draw(self.posX, self.posY)
+    -- end
 end
 
 function Zombie:movement()
@@ -48,13 +94,13 @@ function Zombie:movement()
     -- Left / A
     if btn(0) and self.speedX > -self.maxSpeedX then
         self.speedX = self.speedX - self.accel
-        self.currAnimSprite.flipX = true
+        self.flipX = true
     end
 
     -- Right / D
     if btn(1) and self.speedX < self.maxSpeedX then
         self.speedX = self.speedX + self.accel
-        self.currAnimSprite.flipX = false
+        self.flipX = false
     end
 
     if not btn(0) and self.speedX < 0 then
@@ -117,7 +163,7 @@ end
 function Zombie:collideLeft()
     local left = self.posX + 2
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1
 
     if fget(mget(left/8, top/8), 0) then return true end
     if fget(mget(left/8, bottom/8), 0) then return true end
@@ -126,9 +172,9 @@ function Zombie:collideLeft()
 end
 
 function Zombie:collideRight()
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1
 
     if fget(mget(right/8, top/8), 0) then return true end
     if fget(mget(right/8, bottom/8), 0) then return true end
@@ -138,9 +184,9 @@ end
 
 function Zombie:collideX()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1
 
     -- Verifica os 4 cantos horizontalmente
     if fget(mget(left/8, top/8), 0) then return true end
@@ -153,7 +199,7 @@ end
 
 function Zombie:collideUp()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
 
     if fget(mget(left/8, top/8), 0) then return true end
@@ -163,8 +209,8 @@ end
 
 function Zombie:collideDown()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1 -- self.posY + self.currAnimSprite.height * 8 - 1
+    local right = self.posX + 2 * 7
+    local bottom = self.posY + 2 * 8 -- self.posY + 2 * 8 - 1
 
     if fget(mget(left/8, bottom/8), 0) then return true end
     if fget(mget(right/8, bottom/8), 0) then return true end
@@ -173,9 +219,9 @@ end
 
 function Zombie:collideY()
     local left = self.posX + 2
-    local right = self.posX + self.currAnimSprite.width * 7
+    local right = self.posX + 2 * 7
     local top = self.posY
-    local bottom = self.posY + self.currAnimSprite.height * 8 - 1
+    local bottom = self.posY + 2 * 8 - 1 -- local bottom = self.posY + 2 * 8
 
     -- Verifica os 4 cantos verticalmente
     if fget(mget(left/8, top/8), 0) then return true end
@@ -194,25 +240,32 @@ function Zombie:isOnFloor()
     return self:collideDown()
 end
 
--- also need to reset anim frames when changing state
 function Zombie:animationState()
-    if not self:inOnFloor() then
-        self.currAnimSprite = self.animSprites.jump
+
+    local tempAnimString = self.currAnimString
+
+    -- if this is true, we dont want to change anything
+    if self.deactivating then
+        tempAnimString = "deactivating"
+    elseif self.activating then
+        tempAnimString = "activating"
+    elseif not self:isOnFloor() then
+        tempAnimString = "jump"
     elseif self.speedX == 0 and self.speedY == 0 then
-        self.currAnimSprite = self.animSprites.idle
+        tempAnimString = "idle"
     elseif self.speedX ~= 0 then
-        self.currAnimSprite = self.animSprites.run
-    elseif self.active then 
-        self.currAnimSprite = self.animSprites.active
-    elseif self.dead then
-        self.currAnimSprite = self.animSprites.dead
+        tempAnimString = "run"
+    end
+
+    if tempAnimString ~= self.currAnimString then
+        self:animStop()
+        self.currAnimString = tempAnimString
+        self:animPlay()
     end
 end
 
-function Zombie:setActive()
-    self.active = true
-    self.currAnimSprite = self.animSprites.active
-    self.currAnimSprite.play()
+function Zombie:setDeactivating()
+    self.deactivating = true
 end
 
 function Zombie:setInteract()
@@ -223,9 +276,48 @@ function Zombie:unsetInteract()
     self.interact = false
 end
 
-function Zombie:setDead()
-    self.active = false
-    self.dead = true
-    self.currAnimSprite = self.animSprites.dead
-    self.currAnimSprite.play()
+function Zombie:setActivating()
+    self.activating = true
+end
+
+function Zombie:unsetActivating()
+    self.activating = false
+end
+
+function Zombie:animPlay()
+  self:animReset()
+  self.playing = true
+  self.paused = false
+end
+
+function Zombie:animStop()
+
+--   if self.activating then
+--     self:unsetActivating()
+--   end
+  self.playing = false
+  self.paused = false
+  self.timer = 0
+  self:unsetActivating()
+end
+
+function Zombie:animPause()
+  if self.playing then
+    self.paused = true
+  end
+end
+
+function Zombie:animUpause()
+  if self.playing then
+    self.paused = false
+  end
+end 
+
+function Zombie:animReset()
+  self.currAnimFrameInd = 1
+  self.timer = 0
+end
+
+function Zombie:isAnimLoop()
+    return self.currAnimString == "idle" or self.currAnimString == "run" or self.currAnimString == "jump"
 end
